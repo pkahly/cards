@@ -1,7 +1,7 @@
 {
   "name": "Cards",
   "short_name": "Cards",
-  "description": "Golf and Skyjo against the computer, solitaire and FreeCell.",
+  "description": "Golf and Skyjo against the computer, solitaire, FreeCell and blackjack.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

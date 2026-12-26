@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background fills the square and the art stays in the central 80% circle, so launchers can crop to any shape. -->
+  <defs><radialGradient id="felt"><stop stop-color="#1f7a45"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <g stroke="#14532d" stroke-width="6">
+    <rect x="166" y="126" width="186" height="260" rx="18" fill="#fff" transform="rotate(-14 256 386)"/>
+    <rect x="166" y="126" width="186" height="260" rx="18" fill="#fff" transform="rotate(10 256 386)"/>
+  </g>
+  <!-- A number 21. -->
+  <path d="M200 226a30 30 0 1 1 54 18l-56 72h62M288 220l28-22v118" transform="rotate(10 256 386)" fill="none" stroke="#b91c1c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

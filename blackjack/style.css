@@ -1,0 +1,41 @@
+body {
+  /* Portrait: the dealer above the player, with room for two hands across. */
+  --card: min(130px, (var(--page-width) - 36px) / 3, (var(--page-height) - 260px) / (2 * var(--ratio)));
+}
+
+header h1 { flex: 1; }
+#money { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr);
+  align-content: space-evenly;
+  min-height: 0;
+  padding: 0 12px;
+}
+h2 { white-space: nowrap; }
+#hands { display: flex; justify-content: center; gap: 12px; }
+.hand { flex: 1; min-width: 0; }
+.hand[aria-current] h2 { color: var(--gold); }
+.hand[aria-current] .card { box-shadow: 0 0 0 3px var(--gold); }
+
+/* Cards overlap, and squeeze together to fit the width. */
+.cards { display: flex; justify-content: center; }
+.cards > * { flex: 0 1 calc(var(--card) * .5); min-width: 0; }
+.cards > :last-child { flex: none; }
+
+footer { flex-direction: column; gap: 8px; min-height: 104px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.controls button { min-height: 44px; }
+#betting { display: flex; align-items: center; gap: 8px; }
+#less, #more { width: 44px; padding: 0; font-size: 1.4rem; }
+#bet { min-width: 5rem; font-weight: 600; text-align: center; }
+button:disabled { opacity: .5; cursor: default; }
+
+/* Wide: the dealer beside the player. */
+@media (min-aspect-ratio: 1/1) {
+  body { --card: min(150px, (var(--page-width) - 48px) / 4.5, (var(--page-height) - 150px) / var(--ratio)); }
+  main { grid-template: auto / minmax(0, 1fr) minmax(0, 2fr); align-content: center; gap: 12px; }
+  footer { flex-direction: row; gap: 16px; min-height: 60px; }
+}

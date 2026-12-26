@@ -1,6 +1,6 @@
 # Cards
 
-Golf and Skyjo against the computer, solitaire and FreeCell, for desktop and phone browsers. No build step or runtime dependencies.
+Golf and Skyjo against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -42,6 +42,9 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
   - `src/game.js`: rules and game state
   - `src/ui.js`: browser interface
 - `freecell/`: FreeCell
+  - `src/game.js`: rules and game state
+  - `src/ui.js`: browser interface
+- `blackjack/`: blackjack against the dealer, with play money
   - `src/game.js`: rules and game state
   - `src/ui.js`: browser interface
 
