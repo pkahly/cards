@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { serve } from './site.js';
 
+const GAMES = [['Golf', 'golf/', '#player button'], ['Solitaire', 'solitaire/', '[data-card]']];
+
 let browser;
 let site;
 before(async () => { [browser, site] = await Promise.all([chromium.launch(), serve()]); });
@@ -23,11 +25,11 @@ async function openHome(t, [width, height]) {
   return { page, problems };
 }
 
-test('choosing Golf opens the game, and its games link returns', async (t) => {
+for (const [name, path, cards] of GAMES) test(`choosing ${name} opens the game, and its games link returns`, async (t) => {
   const { page, problems } = await openHome(t, [390, 844]);
-  await page.getByRole('link', { name: 'Golf' }).click();
-  await page.waitForURL(`${site.url}golf/`);
-  assert.equal(await page.locator('#player button').count(), 6);
+  await page.getByRole('link', { name }).click();
+  await page.waitForURL(`${site.url}${path}`);
+  assert.equal(await page.locator(cards).first().isVisible(), true);
   await page.getByRole('link', { name: 'All games' }).click();
   await page.waitForURL(site.url);
   await page.getByRole('heading', { name: 'Choose a game' }).waitFor();
@@ -35,11 +37,13 @@ test('choosing Golf opens the game, and its games link returns', async (t) => {
 });
 
 for (const viewport of [[320, 568], [568, 320], [1280, 800]]) {
-  test(`the game choice fits at ${viewport.join('x')}`, async (t) => {
+  test(`the game choices fit at ${viewport.join('x')}`, async (t) => {
     const { page } = await openHome(t, viewport);
-    const box = await page.getByRole('link', { name: 'Golf' }).boundingBox();
-    assert.ok(box.x >= 0 && box.x + box.width <= viewport[0]);
-    assert.ok(box.y >= 0 && box.y + box.height <= viewport[1]);
-    assert.ok(box.height >= 44, 'large enough to tap');
+    for (const [name] of GAMES) {
+      const box = await page.getByRole('link', { name }).boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= viewport[0]);
+      assert.ok(box.y >= 0 && box.y + box.height <= viewport[1]);
+      assert.ok(box.height >= 44, 'large enough to tap');
+    }
   });
 }

@@ -1,7 +1,7 @@
 {
   "name": "Cards",
   "short_name": "Cards",
-  "description": "Card games against the computer.",
+  "description": "Golf against the computer, and solitaire.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

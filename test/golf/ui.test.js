@@ -72,7 +72,7 @@ describe('held card', { concurrency: 4 }, () => {
     const { page } = await openGame(t, VIEWPORTS[0]);
     const urls = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
     const assets = urls.filter((url) => /\.(css|js)(\?|$)/.test(url));
-    assert.equal(assets.length, 6);
+    assert.equal(assets.length, 9);
     for (const url of assets) assert.match(url, /\?v=\w+$/);
   });
 

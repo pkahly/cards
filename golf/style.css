@@ -1,28 +1,10 @@
 :root {
-  --gap: 8px;
-  --ratio: 1.4;
   --scoreboard: 56px;
   /* Portrait: three cards across, five rows down. */
   --card: min(130px, (100vw - 2 * var(--scoreboard) - 24px) / 3, (100dvh - 250px) / (5 * var(--ratio)));
 }
 
-body { height: 100dvh; overflow: hidden; }
-header { display: flex; align-items: center; gap: var(--gap); padding: 6px 12px; }
-h2 { font-size: .9rem; line-height: 20px; text-align: center; }
-#games { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 -6px 0 -10px; }
-#games svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 #round { flex: 1; font-size: .9rem; }
-
-button { font: inherit; touch-action: manipulation; }
-button:not(.card) {
-  min-height: 36px;
-  padding: 4px 12px;
-  border: 1px solid #ffffff80;
-  border-radius: 8px;
-  background: #0003;
-  color: inherit;
-  cursor: pointer;
-}
 
 main {
   position: relative;
@@ -42,16 +24,6 @@ main {
 .piles { position: relative; grid-template-columns: repeat(2, var(--card)); row-gap: 0; margin-top: 24px; }
 .piles span { font-size: .75rem; line-height: 16px; text-align: center; }
 
-.card {
-  width: var(--card);
-  height: calc(var(--card) * var(--ratio));
-  padding: 0;
-  border: 0;
-  border-radius: calc(var(--card) * .05);
-  background: #0002 center / 100% 100% no-repeat;
-  box-shadow: 0 1px 4px #0006;
-}
-.card.empty { box-shadow: inset 0 0 0 2px #ffffff40; }
 .card:enabled { cursor: pointer; box-shadow: 0 0 0 3px var(--gold); }
 .card.cleared { animation: clear .8s ease-in forwards; }
 @keyframes clear { 50% { opacity: 1; } to { opacity: 0; } }
@@ -103,32 +75,6 @@ button#trash {
 .scoreboard dt span { position: absolute; clip-path: inset(50%); }
 .scoreboard dd { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 60px;
-  padding: 6px 12px;
-  text-align: center;
-}
-button#action { flex-shrink: 0; min-height: 44px; border: 0; background: var(--gold); color: #1c1917; font-weight: 600; }
-
-dialog {
-  width: min(420px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  margin: auto;
-  padding: 16px;
-  border: 0;
-  border-radius: 12px;
-  background: #fff;
-  color: #1c1917;
-}
-dialog::backdrop { background: #0009; }
-dialog h2 { margin-bottom: 8px; font-size: 1.1rem; }
-dialog ul { margin: 8px 0; padding-left: 20px; }
-dialog form { margin-top: 12px; text-align: center; }
-dialog button:not(.card) { min-height: 44px; background: #14532d; color: #fff; }
 #history .scroll { max-height: calc(100dvh - 180px); margin-top: 8px; overflow-y: auto; }
 #history table { font-size: .9rem; }
 #history thead { position: sticky; top: 0; background: #fff; }

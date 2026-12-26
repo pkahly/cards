@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chooseDraw, chooseFlip, choosePlacement, place, playTurn } from '../../golf/src/ai.js';
-import { createGame, drawStock, nextRound, seededRng } from '../../golf/src/game.js';
+import { createGame, drawStock, nextRound } from '../../golf/src/game.js';
+import { seededRng } from '../../deck.js';
 
 const grid = (cards, up) => cards.split(' ').map((card, i) => ({ card, up: up.includes(i) }));
 

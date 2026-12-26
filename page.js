@@ -1,0 +1,32 @@
+/** Browser helpers shared by every game's page. */
+import { cardName, makeDeck, seededRng } from './deck.js';
+
+const params = new URLSearchParams(location.search);
+const cardUrl = (name) => `../assets/cards/${name}.svg`;
+
+export const $ = (id) => document.getElementById(id);
+
+/** Random source, fixed by the `seed` URL option. */
+export const rng = params.has('seed') ? seededRng(Number(params.get('seed'))) : Math.random;
+
+/** Waits for `ms`, or for the `delay` URL option. */
+export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, Number(params.get('delay') ?? ms)));
+
+/** Shows a card, its back (`up` false), or an empty space (`card` undefined). */
+export function showCard(element, { card, up = true, cleared = false, label, enabled = false, highlight = false }) {
+  const down = Boolean(card) && !up;
+  element.className = 'card';
+  element.classList.toggle('empty', !card);
+  element.classList.toggle('filled', Boolean(card));
+  element.classList.toggle('down', down);
+  element.classList.toggle('cleared', cleared);
+  element.classList.toggle('changed', highlight);
+  element.style.backgroundImage = card ? `url("${cardUrl(up ? card : 'back')}")` : '';
+  const face = cleared ? 'cleared' : !card ? 'empty' : down ? 'face down' : cardName(card);
+  element.setAttribute('aria-label', `${label}: ${face}`);
+  if (element instanceof HTMLButtonElement) element.disabled = !enabled;
+}
+
+export function preloadCards() {
+  for (const name of ['back', ...makeDeck()]) new Image().src = cardUrl(name);
+}

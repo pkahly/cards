@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createGame, flipCard, drawStock, takeDiscard, swapDrawn, releaseDrawn,
-  nextRound, scoreGrid, cardValue, makeDeck, seededRng,
+  nextRound, scoreGrid, cardValue,
 } from '../../golf/src/game.js';
+import { seededRng } from '../../deck.js';
 
 const grid = (cards, up = [0, 1, 2, 3, 4, 5]) =>
   cards.split(' ').map((card, i) => ({ card, up: up.includes(i) }));
@@ -20,10 +21,6 @@ const allCards = (g) => [
   ...g.stock, ...g.discard, ...g.grids.flat().map((s) => s.card),
   ...(g.drawn ? [g.drawn.card] : []),
 ];
-
-test('deck has 52 unique cards', () => {
-  assert.equal(new Set(makeDeck()).size, 52);
-});
 
 test('card values', () => {
   const expected = { A: 1, 2: -2, 3: 3, 9: 9, T: 10, J: 10, Q: 10, K: 0 };

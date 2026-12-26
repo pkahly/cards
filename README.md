@@ -1,6 +1,6 @@
 # Cards
 
-Card games against the computer, for desktop and phone browsers. No build step or runtime dependencies.
+Golf against the computer, and solitaire, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -14,7 +14,7 @@ npm test    # engine, computer-player and browser tests
 
 The tests need Node 22 or later and Playwright. Set it up once with `npm install && npx playwright install chromium`.
 
-After changing any CSS file, `history.js` or a game's `src/`, run `npm run stamp`. It updates the version in the asset URLs so browsers never mix cached files from different releases.
+After changing any CSS or JavaScript file that a page loads, run `npm run stamp`. It updates the version in the asset URLs so browsers never mix cached files from different releases.
 
 After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG sizes.
 
@@ -22,14 +22,19 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 
 - `index.html`, `home.css`: landing page, where you choose a game
 - `base.css`, `assets/`: styles, card art and app icons shared by every page
+- `game.css`, `page.js`: styles and browser helpers shared by the games
+- `deck.js`: cards, shuffling and seeded randomness
 - `history.js`: finished games of each card game, saved in the browser's local storage
 - `golf/`: six-card golf
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer player
   - `src/ui.js`: browser interface
+- `solitaire/`: Klondike solitaire
+  - `src/game.js`: rules and game state
+  - `src/ui.js`: browser interface
 
 To add a game, give it its own folder with an `index.html`, and link to it from the landing page.
 
-Golf's URL options for testing: `?seed=5` fixes the shuffles, `?delay=20` sets the computer's pause in milliseconds.
+URL options for testing: `?seed=5` fixes the shuffles, `?delay=20` sets the pause between automatic moves in milliseconds.
 
 Card art: Adrian Kennard, CC0. See [assets/cards/SOURCE.md](assets/cards/SOURCE.md).

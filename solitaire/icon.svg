@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background fills the square and the art stays in the central 80% circle, so launchers can crop to any shape. -->
+  <defs><radialGradient id="felt"><stop stop-color="#1f7a45"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <g stroke="#14532d" stroke-width="6">
+    <rect x="126" y="86" width="164" height="230" rx="16" fill="#1f4e9c"/>
+    <rect x="174" y="141" width="164" height="230" rx="16" fill="#1f4e9c"/>
+    <rect x="222" y="196" width="164" height="230" rx="16" fill="#fff"/>
+  </g>
+  <path d="M304 246c-14 30-52 46-52 80 0 30 34 38 46 16-1 16-6 26-14 34h40c-8-8-13-18-14-34 12 22 46 14 46-16 0-34-38-50-52-80z" fill="#1c1917"/>
+</svg>

@@ -1,6 +1,7 @@
 import {
-  RANKS, cardValue, isMatch, sumColumns, drawStock, takeDiscard, swapDrawn, releaseDrawn, flipCard,
+  cardValue, isMatch, sumColumns, drawStock, takeDiscard, swapDrawn, releaseDrawn, flipCard,
 } from './game.js';
+import { RANKS } from '../../deck.js';
 
 const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;
 const UNKNOWN_VALUE = mean(RANKS.map(cardValue));

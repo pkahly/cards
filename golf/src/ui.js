@@ -1,22 +1,14 @@
 import * as golf from './game.js';
 import * as ai from './ai.js';
+import { cardName } from '../../deck.js';
 import { loadHistory, recordGame } from '../../history.js';
+import { $, pause, preloadCards, rng, showCard } from '../../page.js';
 
 const GAME = 'golf';
 const HUMAN = 0;
 const COMPUTER = 1;
-const RANK_NAMES = { A: 'ace', T: '10', J: 'jack', Q: 'queen', K: 'king' };
 const PILE_NAMES = { stock: 'draw pile', discard: 'discard pile' };
-const SUIT_NAMES = { S: 'spades', H: 'hearts', D: 'diamonds', C: 'clubs' };
-
-const $ = (id) => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const delayMs = Number(params.get('delay') ?? 900);
-const rng = params.has('seed') ? golf.seededRng(Number(params.get('seed'))) : Math.random;
-const pause = () => new Promise((resolve) => setTimeout(resolve, delayMs));
-
-const cardUrl = (name) => `../assets/cards/${name}.svg`;
-const cardName = ([rank, suit]) => `${RANK_NAMES[rank] ?? rank} of ${SUIT_NAMES[suit]}`;
+const PAUSE_MS = 900;
 
 let game;
 let changed = null;
@@ -30,21 +22,6 @@ const makeSlots = (id, onClick) => Array.from({ length: golf.GRID_SIZE }, (_, in
   return slot;
 });
 const slots = [makeSlots('player', clickCard), makeSlots('opponent')];
-
-/** Shows a card, its back (`up` false), or an empty space (`card` undefined). */
-function show(element, { card, up = true, cleared = false, label, enabled = false, highlight = false }) {
-  const down = Boolean(card) && !up;
-  element.className = 'card';
-  element.classList.toggle('empty', !card);
-  element.classList.toggle('filled', Boolean(card));
-  element.classList.toggle('down', down);
-  element.classList.toggle('cleared', cleared);
-  element.classList.toggle('changed', highlight);
-  element.style.backgroundImage = card ? `url("${cardUrl(up ? card : 'back')}")` : '';
-  const face = cleared ? 'cleared' : !card ? 'empty' : down ? 'face down' : cardName(card);
-  element.setAttribute('aria-label', `${label}: ${face}`);
-  if (element instanceof HTMLButtonElement) element.disabled = !enabled;
-}
 
 function statusText() {
   const last = game.history.at(-1);
@@ -78,7 +55,7 @@ function render() {
   const placing = myTurn && phase === 'place';
   const flipping = myTurn && phase === 'flip';
 
-  grids.forEach((grid, player) => grid.forEach(({ card, up, cleared }, index) => show(slots[player][index], {
+  grids.forEach((grid, player) => grid.forEach(({ card, up, cleared }, index) => showCard(slots[player][index], {
     card,
     up,
     cleared,
@@ -86,9 +63,9 @@ function render() {
     enabled: player === HUMAN && ((placing && !cleared) || (flipping && !up)),
     highlight: player === COMPUTER && index === changed,
   })));
-  show($('stock'), { card: 'back', up: false, label: 'Draw pile', enabled: drawing });
-  show($('discard'), { card: game.discard.at(-1), label: 'Discard pile', enabled: drawing });
-  show($('drawn'), { card: drawn?.card, label: 'Drawn card' });
+  showCard($('stock'), { card: 'back', up: false, label: 'Draw pile', enabled: drawing });
+  showCard($('discard'), { card: game.discard.at(-1), label: 'Discard pile', enabled: drawing });
+  showCard($('drawn'), { card: drawn?.card, label: 'Drawn card' });
   $('held').hidden = !drawn;
   $('trash').hidden = !placing;
   $('trash').setAttribute('aria-label', drawn?.from === 'discard' ? 'Put back on the discard pile' : 'Discard');
@@ -104,11 +81,11 @@ function render() {
 }
 
 async function computerTurn() {
-  await pause();
+  await pause(PAUSE_MS);
   ai.draw(game);
   const { card, from } = game.drawn;
   render();
-  await pause();
+  await pause(PAUSE_MS);
   changed = ai.place(game);
   const slot = game.grids[COMPUTER][changed];
   computerMove = slot.card !== card
@@ -199,6 +176,6 @@ $('scores-button').addEventListener('click', showScores);
 $('history-button').addEventListener('click', showHistory);
 $('rules-button').addEventListener('click', () => $('rules').showModal());
 
-for (const name of ['back', ...golf.makeDeck()]) new Image().src = cardUrl(name);
+preloadCards();
 
 newGame();

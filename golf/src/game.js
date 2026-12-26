@@ -1,31 +1,11 @@
-export const RANKS = [...'A23456789TJQK'];
-const SUITS = [...'SHDC'];
+import { makeDeck, shuffle } from '../../deck.js';
+
 const SPECIAL_VALUES = { A: 1, 2: -2, T: 10, J: 10, Q: 10, K: 0 };
 
 export const COLUMNS = 3;
 export const GRID_SIZE = 6;
 
-export const makeDeck = () => SUITS.flatMap((suit) => RANKS.map((rank) => rank + suit));
 export const cardValue = ([rank]) => SPECIAL_VALUES[rank] ?? Number(rank);
-
-/** Deterministic random source (mulberry32) for reproducible games. */
-export function seededRng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(a ^ (a >>> 15), a | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
-  };
-}
-
-function shuffle(cards, rng) {
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-  return cards;
-}
 
 /** Sums column scores; `scoreColumn` receives the top and bottom slots. */
 export function sumColumns(grid, scoreColumn) {
