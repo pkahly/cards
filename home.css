@@ -1,7 +1,7 @@
 main { width: 100%; max-width: 1360px; margin: auto; padding: 24px 16px; text-align: center; }
 h1 { margin-bottom: 20px; font-size: 1.75rem; }
 
-ul { display: grid; grid-template-columns: repeat(5, minmax(0, 208px)); justify-content: center; gap: 16px; padding: 0; list-style: none; }
+ul { display: grid; grid-template-columns: repeat(6, minmax(0, 208px)); justify-content: center; gap: 16px; padding: 0; list-style: none; }
 li a {
   display: grid;
   align-content: start;
@@ -32,22 +32,24 @@ li span { font-size: .9rem; }
   h1 { margin-bottom: 8px; }
   ul { grid-template-columns: minmax(0, 320px); gap: 6px; }
   li a { row-gap: 0; padding-block: 4px; }
+  li span { font-size: .8rem; }
 }
 /* Short: phones held sideways, with each game's name below its icon. */
 @media (min-width: 520px) and (max-width: 1099px) and (max-height: 500px) {
   main { padding-block: 6px; }
   h1 { margin-bottom: 4px; font-size: 1.25rem; }
-  ul { grid-template-columns: repeat(5, minmax(0, 170px)); }
+  ul { grid-template-columns: repeat(6, minmax(0, 170px)); gap: 6px; }
   li a { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; row-gap: 2px; padding: 6px 4px; text-align: center; }
-  li img { grid-row: auto; width: 44px; height: 44px; }
-  li strong { font-size: 1.05rem; line-height: 1.2; }
+  li img { grid-row: auto; width: 36px; height: 36px; }
+  li strong { font-size: .95rem; line-height: 1.2; }
   li span { font-size: .75rem; line-height: 1.2; }
 }
 /* Short: small phones held upright. */
 @media (max-width: 519px) and (max-height: 600px) {
-  main { padding-block: 6px; }
-  h1 { margin-bottom: 4px; font-size: 1.4rem; }
-  ul { gap: 3px; }
+  main { padding-block: 4px; }
+  h1 { margin-bottom: 2px; font-size: 1.25rem; }
+  ul { gap: 2px; }
+  li a { padding-block: 2px; }
   li img { width: 38px; height: 38px; }
   li strong { font-size: 1.1rem; line-height: 1.2; }
   li span { font-size: .75rem; line-height: 1.2; }

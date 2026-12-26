@@ -1,4 +1,4 @@
-/** The computer's players in the games played for money against several of them. */
+/** The computer's players in the games against several of them. */
 import { shuffle } from './deck.js';
 
 /** The 20 most common first names in the Philippines, by the national ranks on forebears.io. */

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background fills the square and the art stays in the central 80% circle, so launchers can crop to any shape. -->
+  <defs><radialGradient id="felt"><stop stop-color="#1f7a45"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <rect x="166" y="126" width="180" height="260" rx="18" fill="#fff" stroke="#14532d" stroke-width="6"/>
+  <!-- A top hat. -->
+  <g fill="#1c1917">
+    <path d="M206 186Q256 172 306 186L298 296H214Z"/>
+    <rect x="184" y="290" width="144" height="22" rx="11"/>
+  </g>
+  <path d="M212 262H300L298 288H214Z" fill="#b91c1c"/>
+</svg>

@@ -14,6 +14,7 @@ const GAMES = [
   ['Pusoy', 'pusoy/', '#action'],
   ['Pusoy Dos', 'pusoy-dos/', '#action'],
   ['War', 'war/', '#action'],
+  ['Capitalism', 'capitalism/', '#action'],
 ];
 
 let browser;
@@ -52,7 +53,7 @@ test('lists the games in order', async (t) => {
   assert.deepEqual(await page.locator('li strong').allInnerTexts(), GAMES.map(([name]) => name));
 });
 
-for (const viewport of [[320, 568], [568, 320], [844, 390], [932, 430], [768, 1024], [1100, 600], [1280, 800]]) {
+for (const viewport of [[320, 568], [390, 844], [568, 320], [844, 390], [932, 430], [768, 1024], [1100, 600], [1280, 800]]) {
   test(`the game choices fit at ${viewport.join('x')}`, async (t) => {
     const { page } = await openHome(t, viewport);
     for (const [name] of GAMES) {

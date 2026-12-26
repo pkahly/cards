@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Capitalism</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+  <link rel="stylesheet" href="../base.css?v=2ef26fbde5">
+  <link rel="stylesheet" href="../game.css?v=2ef26fbde5">
+  <link rel="stylesheet" href="../money.css?v=2ef26fbde5">
+  <link rel="stylesheet" href="style.css?v=2ef26fbde5">
+  <script type="importmap">
+    { "imports": {
+      "./src/ai.js": "./src/ai.js?v=2ef26fbde5",
+      "./src/game.js": "./src/game.js?v=2ef26fbde5",
+      "../deck.js": "../deck.js?v=2ef26fbde5",
+      "../rivals.js": "../rivals.js?v=2ef26fbde5",
+      "../page.js": "../page.js?v=2ef26fbde5"
+    } }
+  </script>
+  <script type="module" src="src/ui.js?v=2ef26fbde5"></script>
+</head>
+<body>
+  <header>
+    <a id="games" href="../" aria-label="All games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1>Capitalism</h1>
+    <button id="rules-button" type="button">Rules</button>
+  </header>
+
+  <main>
+    <div id="rivals"></div>
+    <template id="rival">
+      <section class="rival">
+        <h2></h2>
+        <p class="title"></p>
+        <p class="count"></p>
+        <div class="fan"></div>
+      </section>
+    </template>
+    <section id="trick" aria-labelledby="trick-name">
+      <h2 id="trick-name"></h2>
+      <div class="fan"></div>
+    </section>
+    <h2 id="player-label"></h2>
+    <div id="player" role="group" aria-labelledby="player-label"></div>
+  </main>
+
+  <footer>
+    <p id="status" role="status"></p>
+    <div class="controls">
+      <button id="action" type="button"></button>
+    </div>
+    <div id="playing" class="controls" hidden>
+      <button id="pass" type="button">Pass</button>
+      <button id="play" type="button">Play</button>
+    </div>
+  </footer>
+
+  <dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-text">
+    <h2 id="leave-title">Leave this game?</h2>
+    <p id="leave-text">Your progress will be lost.</p>
+    <form method="dialog">
+      <button>Keep playing</button>
+      <button value="leave">Leave</button>
+    </form>
+  </dialog>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Rules</h2>
+    <p>Be rid of your cards early to earn a high title. From first to last: President, Vice President, Citizen 1, Citizen 2, Scum 1, Scum 2. Aces are high, threes are low, and suits do not matter.</p>
+    <ul>
+      <li>Lead one card or a set of equal cards. The next players must play as many cards of an equal or higher rank, or pass. You can still play later after a pass.</li>
+      <li>An equal rank skips the next player.</li>
+      <li>When everyone else passes, the last to play leads. If they are out, the next player does.</li>
+      <li>One 2 beats anything, even a set. It clears the pile, and its player leads.</li>
+      <li>A 2 cannot lead. If you must lead and have only twos, you become Scum 2 at once, or the lowest title left.</li>
+    </ul>
+    <p>Between rounds, players sit in order of their titles. Scum 2 gives the President their two best cards, and Scum 1 gives the Vice President their best one. They get back as many cards, of the winner's choice. The President leads.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>

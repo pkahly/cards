@@ -24,6 +24,7 @@ const GAMES = [
   { path: 'pusoy/', play: (page) => page.click('#action') },
   { path: 'pusoy-dos/', play: (page) => page.click('#action') },
   { path: 'war/', play: (page) => page.click('#action') },
+  { path: 'capitalism/', play: (page) => page.click('#action') },
 ];
 
 let browser;

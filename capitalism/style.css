@@ -1,0 +1,71 @@
+body {
+  --gap: 6px;
+  --lift: 6px;
+  /* Portrait: the rivals in two rows, the last play, then the hand in two rows of six. */
+  --space: calc(var(--page-height) - 350px);
+  --card: min(90px, (var(--page-width) - 24px - 5 * var(--gap)) / 6, var(--space) * .5 / (2 * var(--ratio)));
+  --table-card: min(60px, ((var(--page-width) - 40px) / 3) / 4.4, var(--space) * .24 / (2 * var(--ratio)));
+  --trick-card: min(100px, var(--space) * .26 / var(--ratio));
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template: "rivals" "trick" "label" "hand" / minmax(0, 1fr);
+  align-content: space-evenly;
+  min-height: 0;
+  padding: 0 12px;
+}
+#rivals { grid-area: rivals; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 8px; }
+#trick { grid-area: trick; }
+#player-label { grid-area: label; }
+#player { grid-area: hand; }
+
+.rival { display: grid; grid-column: span 2; min-width: 0; }
+.rival:nth-of-type(4) { grid-column: 2 / span 2; }
+.rival.turn h2 { color: var(--gold); }
+.fan { justify-self: center; height: calc(var(--card) * var(--ratio)); }
+.fan:empty { padding: 0; }
+.rival .fan { --card: var(--table-card); margin-top: 2px; }
+
+#trick { display: grid; min-width: 0; }
+#trick-name { min-height: 20px; }
+#trick .fan { --table-card: var(--trick-card); --card: var(--trick-card); grid-auto-columns: var(--strip); }
+
+#player { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: calc(var(--lift) + 2px) var(--gap); min-height: calc(2 * var(--card) * var(--ratio) + var(--lift) + 2px); margin-top: calc(var(--lift) + 2px); }
+#player .card:enabled { cursor: pointer; }
+.card[aria-pressed=true] { transform: translateY(calc(-1 * var(--lift))); box-shadow: 0 0 0 3px var(--gold); }
+
+#status { font-size: .9rem; }
+
+/* Wide: the rivals and the hand each in one row. */
+@media (min-aspect-ratio: 1/1) {
+  body {
+    --space: calc(var(--page-height) - 224px);
+    --card: min(110px, (var(--page-width) - 24px - 10 * var(--gap)) / 11, var(--space) * .42 / var(--ratio));
+    --table-card: min(60px, ((var(--page-width) - 56px) / 5) / 4.4, var(--space) * .2 / var(--ratio));
+    --trick-card: min(110px, var(--space) * .34 / var(--ratio));
+  }
+  #rivals { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rival, .rival:nth-of-type(4) { grid-column: auto; }
+  #player { flex-wrap: nowrap; min-height: calc(var(--card) * var(--ratio)); }
+  .controls { flex: none; flex-wrap: nowrap; }
+}
+/* Short: phones held sideways, with the last play beside the hand. */
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  body {
+    --gap: 4px;
+    --space: calc(var(--page-height) - 204px);
+    --card: min(110px, ((var(--page-width) - 36px) * .74 - 10 * var(--gap)) / 11, var(--space) * .68 / var(--ratio));
+    --table-card: min(60px, ((var(--page-width) - 56px) / 5) / 4.4, var(--space) * .28 / var(--ratio));
+    --trick-card: min(110px, ((var(--page-width) - 36px) * .26) / 2.02, var(--space) * .68 / var(--ratio));
+  }
+  main { grid-template: "rivals rivals" "trick-name label" "trick hand" / minmax(0, 26fr) minmax(0, 74fr); column-gap: 12px; }
+  #trick { display: contents; }
+  #trick-name { grid-area: trick-name; }
+  #trick .fan { grid-area: trick; margin-top: calc(var(--lift) + 2px); }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  #status { font-size: .8rem; }
+  #trick-name { font-size: .72rem; }
+}

@@ -1,4 +1,4 @@
-/* Shared by the games played for money, and by War. */
+/* Shared by the games played for money, and by War and Capitalism. */
 header h1 { flex: 1; }
 .money { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
 h2 { white-space: nowrap; }

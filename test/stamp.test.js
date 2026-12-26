@@ -4,7 +4,7 @@ import { pages, stamp } from '../scripts/stamp.js';
 import { read } from './site.js';
 
 test('the landing page and every game are stamped', () => {
-  assert.deepEqual(pages(), ['blackjack/index.html', 'freecell/index.html', 'golf/index.html', 'index.html', 'poker/index.html', 'pusoy-dos/index.html', 'pusoy/index.html', 'skyjo/index.html', 'solitaire/index.html', 'tongits/index.html', 'war/index.html']);
+  assert.deepEqual(pages(), ['blackjack/index.html', 'capitalism/index.html', 'freecell/index.html', 'golf/index.html', 'index.html', 'poker/index.html', 'pusoy-dos/index.html', 'pusoy/index.html', 'skyjo/index.html', 'solitaire/index.html', 'tongits/index.html', 'war/index.html']);
 });
 
 for (const page of pages()) {
