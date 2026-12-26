@@ -172,6 +172,12 @@ function tap(at) {
   select(solitaire.isMovable(game, at) ? at : null);
 }
 
+/** Converts a distance on the screen to the page's own axes, which CSS may have turned. */
+function toPageAxes(x, y) {
+  const turn = new DOMMatrix(getComputedStyle(document.body).transform);
+  return turn.inverse().transformPoint({ x, y, w: 0 });
+}
+
 function startDrag() {
   selected = press.from;
   markSelection();
@@ -217,7 +223,9 @@ addEventListener('pointermove', (event) => {
   if (event.pointerId !== press?.pointerId || press.done) return;
   const [x, y] = [event.clientX - press.x, event.clientY - press.y];
   if (!press.dragged && Math.hypot(x, y) >= DRAG_THRESHOLD_PX) startDrag();
-  press.dragged?.forEach((element) => { element.style.transform = `translate(${x}px, ${y}px)`; });
+  if (!press.dragged) return;
+  const offset = toPageAxes(x, y);
+  for (const element of press.dragged) element.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
 });
 for (const type of ['pointerup', 'pointercancel']) {
   addEventListener(type, (event) => {

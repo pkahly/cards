@@ -29,7 +29,7 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer player
   - `src/ui.js`: browser interface
-- `solitaire/`: Klondike solitaire
+- `solitaire/`: Klondike solitaire, always in landscape on touch screens
   - `src/game.js`: rules and game state
   - `src/ui.js`: browser interface
 

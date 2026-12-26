@@ -11,6 +11,8 @@ const VIEWPORTS = [
   [1280, 800], [844, 390], [667, 375], [568, 320],
 ];
 
+const PHONE = { hasTouch: true, isMobile: true };
+
 let browser;
 let site;
 before(async () => { [browser, site] = await Promise.all([chromium.launch(), serve()]); });
@@ -126,10 +128,15 @@ test('double-tapping sends a card to its foundation', async (t) => {
   assert.equal(await cardsIn(page, card[1]).count(), 1);
 });
 
-for (const hasTouch of [false, true]) {
-  test(`dragging moves a card, with ${hasTouch ? 'touch' : 'a mouse'}`, async (t) => {
+for (const [device, options] of [
+  ['a mouse', {}],
+  ['touch, held upright', PHONE],
+  ['touch, held sideways', { ...PHONE, viewport: [844, 390] }],
+]) {
+  const hasTouch = Boolean(options.hasTouch);
+  test(`dragging moves a card, with ${device}`, async (t) => {
     const { seed, from, to, card } = findDeal();
-    const { page, errors } = await openGame(t, { seed, hasTouch });
+    const { page, errors } = await openGame(t, { seed, ...options });
     const session = await page.context().newCDPSession(page);
     const drag = async (target) => {
       const points = [await center(page.locator(`[data-card="${card}"]`)), await center(target)];
@@ -152,6 +159,15 @@ for (const hasTouch of [false, true]) {
     assert.equal(await page.innerText('#moves'), 'Moves: 0', 'an illegal drop does nothing');
     assert.deepEqual(await page.locator(`[data-card="${card}"]`).boundingBox(), home);
     assert.equal(await page.locator('.target, .selected, .dragging').count(), 0);
+
+    if (hasTouch) {
+      const [x, y] = await center(page.locator(`[data-card="${card}"]`));
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 30, y: y - 20 }] });
+      const [heldX, heldY] = await center(page.locator(`[data-card="${card}"]`));
+      assert.ok(Math.abs(heldX - x - 30) < 1 && Math.abs(heldY - y + 20) < 1, 'the card follows the finger');
+      await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    }
 
     await drag(page.locator(`${pile(to)} button`).last());
     assert.equal(await cardsIn(page, to).last().getAttribute('data-card'), card);
@@ -242,6 +258,55 @@ describe('layout', { concurrency: 4 }, () => {
       for (let i = 7; i < 19; i++) assert.ok(boxes[i].y - boxes[i - 1].y >= 8, 'ranks stay visible');
     });
   }
+});
+
+describe('landscape', { concurrency: 4 }, () => {
+  const onScreen = async (locator, [width, height]) => {
+    for (const element of await locator.all()) {
+      const box = await element.boundingBox();
+      assert.ok(box.x >= -0.5 && box.y >= -0.5 && box.x + box.width <= width + 0.5 && box.y + box.height <= height + 0.5,
+        await element.evaluate((e) => e.outerHTML));
+    }
+  };
+
+  for (const viewport of [[390, 844], [320, 568], [768, 1024]]) {
+    test(`the page turns sideways on a touch screen held upright at ${viewport.join('x')}`, async (t) => {
+      const { page, errors } = await openGame(t, { viewport, ...PHONE });
+      const [header, stock, foundations] = await Promise.all(
+        ['header', '#stock', '#foundations'].map((id) => page.locator(id).boundingBox()));
+      assert.ok(header.height > header.width, 'header runs down the side');
+      assert.ok(Math.abs(header.x + header.width - viewport[0]) < 1, 'top edge is on the right');
+      assert.ok(stock.width > stock.height, 'cards lie sideways');
+      assert.ok(foundations.y > stock.y + stock.height, 'foundations follow the columns');
+      await onScreen(page.locator('button:visible, h1, #moves'), viewport);
+
+      for (const [button, dialog] of [['#new-button', '#new'], ['#rules-button', '#rules']]) {
+        await page.click(button);
+        const box = await page.locator(dialog).boundingBox();
+        await onScreen(page.locator(dialog), viewport);
+        assert.ok(Math.abs(box.x + box.width / 2 - viewport[0] / 2) < 1, 'centered');
+        assert.ok(Math.abs(box.y + box.height / 2 - viewport[1] / 2) < 1, 'centered');
+        assert.match(await page.locator(dialog).evaluate((e) => getComputedStyle(e).rotate), /90deg/);
+        assert.equal(await page.locator(dialog).evaluate((e) => e.scrollTop), 0, 'opens at the start');
+        await page.locator(`${dialog} button`).last().click();
+      }
+      assert.deepEqual(errors, []);
+    });
+  }
+
+  test('turning the phone sideways shows the page upright', async (t) => {
+    const { page } = await openGame(t, PHONE);
+    await page.setViewportSize({ width: 844, height: 390 });
+    const header = await page.locator('header').boundingBox();
+    assert.deepEqual([header.x, header.y, header.width], [0, 0, 844]);
+    await onScreen(page.locator('button:visible'), [844, 390]);
+  });
+
+  test('a tall desktop window is not turned', async (t) => {
+    const { page } = await openGame(t);
+    const header = await page.locator('header').boundingBox();
+    assert.ok(header.width > header.height);
+  });
 });
 
 test('loads only versioned styles and scripts', async (t) => {
