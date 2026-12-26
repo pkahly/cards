@@ -17,7 +17,7 @@ const RIVAL_NAMES = [
 const MAX_HAND = 13;
 const PAUSE_MS = 800;
 
-const bySuit = (a, b) => SUITS.indexOf(a[1]) - SUITS.indexOf(b[1]) || byRank(a, b);
+const byRankThenSuit = (a, b) => byRank(a, b) || SUITS.indexOf(a[1]) - SUITS.indexOf(b[1]);
 
 /** Starts a game against two rivals with random names. */
 function newGame() {
@@ -26,7 +26,6 @@ function newGame() {
 }
 
 let game = newGame();
-let order = byRank;
 /** The card just drawn from the stock. */
 let drawn = null;
 let hint = '';
@@ -34,7 +33,7 @@ const selected = new Set();
 
 const isOver = () => game.phase === 'deal' || game.phase === 'gameOver';
 const isMyTurn = () => !isOver() && game.turn === HUMAN;
-const sortedHand = () => game.players[HUMAN].hand.toSorted((a, b) => order(a, b) || bySuit(a, b));
+const sortedHand = () => game.players[HUMAN].hand.toSorted(byRankThenSuit);
 
 const handCards = Array.from({ length: MAX_HAND }, (_, index) => {
   const element = document.createElement('button');
@@ -225,10 +224,6 @@ onClick('challenge', () => challenge(game));
 onClick('action', () => {
   if (game.phase === 'gameOver') game = newGame();
   else deal(game);
-});
-$('sort').addEventListener('click', () => {
-  order = order === byRank ? bySuit : byRank;
-  render();
 });
 $('rules-button').addEventListener('click', () => $('rules').showModal());
 

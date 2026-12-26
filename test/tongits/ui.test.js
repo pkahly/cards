@@ -7,6 +7,8 @@ const openGame = tableOpener('tongits/');
 const VIEWPORTS = [[390, 844], [360, 640], [320, 568], [768, 1024], [1280, 800], [844, 390], [667, 375], [568, 320]];
 const APART = 'header, #right, #left, #piles, #player-label, #player-melds, #player .card, #status, footer button';
 
+const RANK_ORDER = ['ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king'];
+
 /** Waits until the player can act or the hand is over. */
 const ready = (page) => page.waitForSelector('#action:visible, #fold:visible, #stock:enabled, #player button:enabled');
 const click = async (page, selector) => {
@@ -34,10 +36,9 @@ const canTake = (page) => page.isEnabled('#discard-pile');
 async function selectMeld(page) {
   const names = await hand(page);
   const parse = (name) => name.split(' of ');
-  const order = ['ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king'];
   const groups = names.flatMap((name) => {
     const [rank, suit] = parse(name);
-    const next = (n) => names.indexOf(`${order[order.indexOf(rank) + n]} of ${suit}`);
+    const next = (n) => names.indexOf(`${RANK_ORDER[RANK_ORDER.indexOf(rank) + n]} of ${suit}`);
     return [
       names.flatMap((other, i) => (parse(other)[0] === rank ? [i] : [])).slice(0, 3),
       [names.indexOf(name), next(1), next(2)],
@@ -183,18 +184,17 @@ test('actions have their Philippine names', async (t) => {
   assert.deepEqual(await words(), ['melds', 'lay off', 'burned'], 'only the rules explain the English names');
 });
 
-test('sorting switches between ranks and suits', async (t) => {
+test('the hand is sorted by rank, then suit', async (t) => {
   const { page } = await openGame(t);
   await click(page, '#action');
-  const suits = async () => (await hand(page)).map((name) => name.split(' of ')[1]);
-  const changes = (all) => all.filter((suit, i) => i > 0 && suit !== all[i - 1]).length;
-  const byRank = await hand(page);
-  assert.ok(changes(await suits()) > 3);
-  await page.click('#sort');
-  assert.ok(changes(await suits()) <= 3);
-  assert.deepEqual((await hand(page)).sort(), byRank.toSorted());
-  await page.click('#sort');
-  assert.deepEqual(await hand(page), byRank);
+  const cards = await hand(page);
+  const suits = ['spades', 'hearts', 'diamonds', 'clubs'];
+  const value = (name) => {
+    const [rank, suit] = name.split(' of ');
+    return RANK_ORDER.indexOf(rank) * suits.length + suits.indexOf(suit);
+  };
+  assert.deepEqual(cards, cards.toSorted((a, b) => value(a) - value(b)));
+  assert.equal(await page.locator('#sort').count(), 0);
 });
 
 test('the end of a hand shows every card and pays the winner', async (t) => {
@@ -250,7 +250,7 @@ for (const viewport of VIEWPORTS) {
     await page.evaluate(() => {
       document.getElementById('status').textContent = 'Lay a bahay, sapaw, or select a card to discard.';
       document.getElementById('action').hidden = true;
-      for (const id of ['playing', 'sort', 'meld', 'discard', 'tongit']) document.getElementById(id).hidden = false;
+      for (const id of ['playing', 'meld', 'discard', 'tongit']) document.getElementById(id).hidden = false;
       for (const id of ['fold', 'challenge', 'call-draw']) document.getElementById(id).hidden = true;
     });
     await check();
