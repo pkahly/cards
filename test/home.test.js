@@ -4,10 +4,10 @@ import { chromium } from 'playwright';
 import { serve } from './site.js';
 
 const GAMES = [
+  ['Skyjo', 'skyjo/', '#player button'],
   ['Golf', 'golf/', '#player button'],
   ['Solitaire', 'solitaire/', '[data-card]'],
   ['FreeCell', 'freecell/', '[data-card]'],
-  ['Skyjo', 'skyjo/', '#player button'],
 ];
 
 let browser;
@@ -39,6 +39,11 @@ for (const [name, path, cards] of GAMES) test(`choosing ${name} opens the game, 
   await page.waitForURL(site.url);
   await page.getByRole('heading', { name: 'Choose a game' }).waitFor();
   assert.deepEqual(problems, []);
+});
+
+test('lists the games in order', async (t) => {
+  const { page } = await openHome(t, [390, 844]);
+  assert.deepEqual(await page.locator('li strong').allInnerTexts(), GAMES.map(([name]) => name));
 });
 
 for (const viewport of [[320, 568], [568, 320], [1280, 800]]) {
