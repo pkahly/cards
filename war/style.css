@@ -1,0 +1,29 @@
+body {
+  /* Portrait: the computer above the player, with room for the three cards of a war. */
+  --card: min(150px, (var(--page-width) - 40px) / 2.68, (var(--page-height) - 230px) / (2 * var(--ratio)));
+  --table-card: var(--card);
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr);
+  align-content: space-evenly;
+  min-height: 0;
+  padding: 0 12px;
+}
+.row { display: flex; justify-content: center; gap: 16px; height: calc(var(--card) * var(--ratio)); margin-top: 4px; }
+.deck { flex: none; }
+.deck .card { display: block; }
+.winner h2 { color: var(--gold); }
+.winner .fan > :last-child { box-shadow: 0 0 0 3px var(--gold); }
+
+.controls button { min-width: 88px; }
+#auto[aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+
+/* Wide: the computer beside the player. */
+@media (min-aspect-ratio: 1/1) {
+  body { --card: min(180px, (var(--page-width) - 80px) / 5.36, (var(--page-height) - 160px) / var(--ratio)); }
+  main { grid-template: auto / repeat(2, minmax(0, 1fr)); align-content: center; gap: 24px; }
+  .controls { flex: none; flex-wrap: nowrap; }
+}

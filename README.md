@@ -1,6 +1,6 @@
 # Cards
 
-Golf, Skyjo, poker, Tong-its, Pusoy and Pusoy Dos against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
+Golf, Skyjo, poker, Tong-its, Pusoy, Pusoy Dos and War against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -29,7 +29,7 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 - `grid.js`: rules shared by the games of swapping cards in a grid, Golf and Skyjo
 - `computer.js`: computer player shared by those games
 - `duel.js`, `duel.css`: page shared by those games
-- `money.css`: styles shared by the games played for money, blackjack, poker, Tong-its, Pusoy and Pusoy Dos
+- `money.css`: styles shared by the games played for money, blackjack, poker, Tong-its, Pusoy and Pusoy Dos, and by War
 - `hands.js`: poker hands, shared by poker, Pusoy and Pusoy Dos
 - `rivals.js`: names and texts for the computer's players, shared by Tong-its, Pusoy and Pusoy Dos
 - `payments.js`: payments between players, shared by Pusoy and Pusoy Dos
@@ -66,6 +66,9 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 - `pusoy-dos/`: Pusoy Dos, the Philippine Big Two, with play money
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer players
+  - `src/ui.js`: browser interface
+- `war/`: War, a game of pure luck
+  - `src/game.js`: rules and game state
   - `src/ui.js`: browser interface
 
 To add a game, give it its own folder with an `index.html`, and link to it from the landing page.

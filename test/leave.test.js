@@ -23,6 +23,7 @@ const GAMES = [
   { path: 'tongits/', play: (page) => page.click('#action') },
   { path: 'pusoy/', play: (page) => page.click('#action') },
   { path: 'pusoy-dos/', play: (page) => page.click('#action') },
+  { path: 'war/', play: (page) => page.click('#action') },
 ];
 
 let browser;

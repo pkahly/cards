@@ -13,6 +13,7 @@ const GAMES = [
   ['Tong-its', 'tongits/', '#action'],
   ['Pusoy', 'pusoy/', '#action'],
   ['Pusoy Dos', 'pusoy-dos/', '#action'],
+  ['War', 'war/', '#action'],
 ];
 
 let browser;
