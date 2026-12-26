@@ -1,6 +1,6 @@
 # Cards
 
-Golf against the computer, solitaire and FreeCell, for desktop and phone browsers. No build step or runtime dependencies.
+Golf and Skyjo against the computer, solitaire and FreeCell, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -26,8 +26,15 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 - `deck.js`: cards, shuffling and seeded randomness
 - `patience.js`: rules shared by the solitaire games
 - `table.js`, `table.css`: page shared by the solitaire games, always in landscape on touch screens
+- `grid.js`: rules shared by the games of swapping cards in a grid, Golf and Skyjo
+- `computer.js`: computer player shared by those games
+- `duel.js`, `duel.css`: page shared by those games
 - `history.js`: finished games of each card game, saved in the browser's local storage
 - `golf/`: six-card golf
+  - `src/game.js`: rules and game state
+  - `src/ai.js`: computer player
+  - `src/ui.js`: browser interface
+- `skyjo/`: Skyjo
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer player
   - `src/ui.js`: browser interface

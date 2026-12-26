@@ -12,8 +12,16 @@ export const rng = params.has('seed') ? seededRng(Number(params.get('seed'))) : 
 /** Waits for `ms`, or for the `delay` URL option. */
 export const pause = (ms) => new Promise((resolve) => setTimeout(resolve, Number(params.get('delay') ?? ms)));
 
+/** How to name a card and paint a face, `back` or nothing (undefined) on an element. */
+export const STANDARD_CARDS = {
+  cardName,
+  paint(element, face) { element.style.backgroundImage = face ? `url("${cardUrl(face)}")` : ''; },
+};
+
 /** Shows a card, its back (`up` false), or an empty space (`card` undefined). */
-export function showCard(element, { card, up = true, cleared = false, label, enabled = false, highlight = false }) {
+export function showCard(element, {
+  card, up = true, cleared = false, label, enabled = false, highlight = false, cards = STANDARD_CARDS,
+}) {
   const down = Boolean(card) && !up;
   element.className = 'card';
   element.classList.toggle('empty', !card);
@@ -21,8 +29,8 @@ export function showCard(element, { card, up = true, cleared = false, label, ena
   element.classList.toggle('down', down);
   element.classList.toggle('cleared', cleared);
   element.classList.toggle('changed', highlight);
-  element.style.backgroundImage = card ? `url("${cardUrl(up ? card : 'back')}")` : '';
-  const face = cleared ? 'cleared' : !card ? 'empty' : down ? 'face down' : cardName(card);
+  cards.paint(element, down ? 'back' : card);
+  const face = cleared ? 'cleared' : !card ? 'empty' : down ? 'face down' : cards.cardName(card);
   element.setAttribute('aria-label', `${label}: ${face}`);
   if (element instanceof HTMLButtonElement) element.disabled = !enabled;
 }

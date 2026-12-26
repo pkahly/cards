@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { serve } from './site.js';
 
-const GAMES = [['Golf', 'golf/', '#player button'], ['Solitaire', 'solitaire/', '[data-card]'], ['FreeCell', 'freecell/', '[data-card]']];
+const GAMES = [
+  ['Golf', 'golf/', '#player button'],
+  ['Solitaire', 'solitaire/', '[data-card]'],
+  ['FreeCell', 'freecell/', '[data-card]'],
+  ['Skyjo', 'skyjo/', '#player button'],
+];
 
 let browser;
 let site;

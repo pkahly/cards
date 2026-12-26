@@ -13,6 +13,11 @@ const GAMES = [
     await page.locator('[data-pile="0"] [data-card]').last().click();
     await page.locator('#cells button').first().click();
   } },
+  { path: 'skyjo/', play: async (page) => {
+    for (const card of [1, 2]) await page.click(`#player button:nth-child(${card})`);
+    await page.click('#stock');
+    await page.click('#player button:nth-child(1)');
+  } },
 ];
 
 let browser;

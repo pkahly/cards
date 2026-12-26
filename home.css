@@ -1,7 +1,7 @@
-main { width: 100%; max-width: 720px; margin: auto; padding: 24px 16px; text-align: center; }
+main { width: 100%; max-width: 912px; margin: auto; padding: 24px 16px; text-align: center; }
 h1 { margin-bottom: 20px; font-size: 1.75rem; }
 
-ul { display: grid; grid-template-columns: repeat(3, minmax(0, 208px)); justify-content: center; gap: 16px; padding: 0; list-style: none; }
+ul { display: grid; grid-template-columns: repeat(4, minmax(0, 208px)); justify-content: center; gap: 16px; padding: 0; list-style: none; }
 li a {
   display: grid;
   align-content: start;
@@ -22,7 +22,7 @@ li span { font-size: .9rem; }
 @media (max-width: 519px) {
   ul { grid-template-columns: minmax(0, 320px); }
   li a { grid-template-columns: auto 1fr; align-content: center; justify-items: start; column-gap: 16px; text-align: start; }
-  li img { grid-row: span 2; }
+  li img { grid-row: span 2; width: 64px; height: 64px; }
   li strong { align-self: end; }
 }
 

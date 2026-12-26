@@ -1,0 +1,17 @@
+body { --columns: 4; --rows: 3; --ratio: 1.25; }
+
+/* Numbers are sized by the card that they are on. */
+.card { container-type: inline-size; border-radius: calc(var(--card) * .1); }
+.card:is([data-number], [data-back]) { border: solid calc(var(--card) * .05) #fff; }
+.card[data-back] { background: repeating-linear-gradient(45deg, #1e3a8a 0 12%, #2563eb 12% 24%); }
+.card[data-number] { display: grid; place-items: center; background: var(--color); }
+.card[data-number]::before { content: attr(data-number); color: #1c1917; font: 800 58cqw/1 system-ui, sans-serif; }
+
+/* Tells 6 and 9 apart from any side. */
+.card:is([data-number="6"], [data-number="9"])::before { text-decoration: underline .08em; text-underline-offset: .1em; }
+
+[data-color="indigo"] { --color: #a5b4fc; }
+[data-color="blue"] { --color: #bae6fd; }
+[data-color="green"] { --color: #86efac; }
+[data-color="yellow"] { --color: #fde047; }
+[data-color="red"] { --color: #fca5a5; }
