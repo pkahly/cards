@@ -1,0 +1,12 @@
+/* Shared by the games played for money. */
+header h1 { flex: 1; }
+.money { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+h2 { white-space: nowrap; }
+
+footer { flex-direction: column; gap: 8px; min-height: 104px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.controls button { min-height: 44px; }
+button:not(.card):disabled { opacity: .5; cursor: default; }
+
+/* Wide: the status beside the buttons. */
+@media (min-aspect-ratio: 1/1) { footer { flex-direction: row; gap: 16px; min-height: 60px; } }

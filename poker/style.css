@@ -1,0 +1,21 @@
+body {
+  --lift: 8px;
+  /* Five cards across, and two hands down. */
+  --card: min(150px,
+    (var(--page-width) - 24px - 4 * var(--gap)) / 5,
+    (var(--page-height) - 220px) / (2 * var(--ratio)));
+}
+
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; min-height: 0; }
+.cards { display: flex; justify-content: center; gap: var(--gap); margin-top: calc(var(--lift) + 4px); }
+
+.card:enabled { cursor: pointer; }
+.card[aria-pressed=true] { transform: translateY(calc(-1 * var(--lift))); box-shadow: 0 0 0 3px var(--gold); }
+
+@media (min-aspect-ratio: 1/1) {
+  body {
+    --card: min(150px,
+      (var(--page-width) - 24px - 4 * var(--gap)) / 5,
+      (var(--page-height) - 176px) / (2 * var(--ratio)));
+  }
+}

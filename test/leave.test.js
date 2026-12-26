@@ -19,6 +19,7 @@ const GAMES = [
     await page.click('#player button:nth-child(1)');
   } },
   { path: 'blackjack/', play: (page) => page.click('#action') },
+  { path: 'poker/', play: (page) => page.click('#action') },
 ];
 
 let browser;

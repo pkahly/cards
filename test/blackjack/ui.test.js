@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { assertFits, cardLabels as labels } from '../fits.js';
 import { PHONE, tableOpener } from '../table.js';
 
 const openGame = tableOpener('blackjack/');
@@ -8,23 +9,9 @@ const VIEWPORTS = [[390, 844], [360, 640], [320, 568], [768, 1024], [1280, 800],
 const LOSS = 2; // 19 against 20
 const BLACKJACK = 24;
 const LONG_SPLIT = 17329; // a pair of twos, then six and seven cards when hitting to the end
+const APART = 'header, .cards, h2, #status, footer button, #bet';
 
 const settled = (page) => page.waitForSelector('#action');
-const labels = (page, selector) => page.locator(`${selector} .card`).evaluateAll((cards) =>
-  cards.map((card) => card.getAttribute('aria-label').split(': ')[1]));
-
-/** Asserts that visible elements are on screen, and that `apart` do not overlap each other. */
-async function assertFits(page, [width, height]) {
-  const boxes = (selector) => page.locator(selector).filter({ visible: true }).evaluateAll((all) =>
-    all.map((element) => ({ ...element.getBoundingClientRect().toJSON(), html: element.outerHTML.slice(0, 80) })));
-  for (const { x, y, right, bottom, html } of await boxes('.card, button, h1, h2, header span, #status')) {
-    assert.ok(x >= -0.5 && y >= -0.5 && right <= width + 0.5 && bottom <= height + 0.5, `${html} on screen`);
-  }
-  const apart = await boxes('header, .cards, h2, #status, footer button, #bet');
-  for (const [i, a] of apart.entries()) for (const b of apart.slice(i + 1)) {
-    assert.ok(a.right <= b.x + 0.5 || b.right <= a.x + 0.5 || a.bottom <= b.y + 0.5 || b.bottom <= a.y + 0.5, `${a.html} overlaps ${b.html}`);
-  }
-}
 
 test('starts with $100, betting in steps of $5', async (t) => {
   const { page, errors } = await openGame(t);
@@ -89,18 +76,18 @@ test('losing all the money ends the game, and a new one starts at $100', async (
 for (const viewport of VIEWPORTS) {
   test(`split hands with many cards fit at ${viewport.join('x')}`, async (t) => {
     const { page, errors } = await openGame(t, { seed: LONG_SPLIT, viewport });
-    await assertFits(page, viewport);
+    await assertFits(page, viewport, APART);
     await page.click('#action');
-    await assertFits(page, viewport);
+    await assertFits(page, viewport, APART);
     await page.click('#split');
     assert.equal(await page.innerText('#money'), '$90');
-    await assertFits(page, viewport);
+    await assertFits(page, viewport, APART);
     assert.equal(await page.locator('.hand').count(), 2);
     assert.equal(await page.locator('.hand').first().getAttribute('aria-current'), 'true');
     while (await page.isVisible('#hit')) await page.click('#hit');
     await settled(page);
     assert.deepEqual([(await labels(page, '.hand:nth-child(1)')).length, (await labels(page, '.hand:nth-child(2)')).length], [6, 7]);
-    await assertFits(page, viewport);
+    await assertFits(page, viewport, APART);
     assert.deepEqual(errors, []);
   });
 }
@@ -118,6 +105,6 @@ test('loads only versioned styles and scripts', async (t) => {
   const { page } = await openGame(t);
   const urls = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
   const assets = urls.filter((url) => /\.(css|js)(\?|$)/.test(url));
-  assert.equal(assets.length, 7);
+  assert.equal(assets.length, 8);
   for (const url of assets) assert.match(url, /\?v=\w+$/);
 });

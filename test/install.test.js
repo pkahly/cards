@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { read, serve } from './site.js';
 
-for (const path of ['', 'golf/', 'solitaire/', 'freecell/', 'skyjo/', 'blackjack/']) test(`Chrome can install the Cards app from /${path}`, async (t) => {
+for (const path of ['', 'golf/', 'solitaire/', 'freecell/', 'skyjo/', 'blackjack/', 'poker/']) test(`Chrome can install the Cards app from /${path}`, async (t) => {
   const { url, close } = await serve();
   t.after(close);
   // Installing needs a regular profile and the full browser, not the headless shell.

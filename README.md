@@ -1,6 +1,6 @@
 # Cards
 
-Golf and Skyjo against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
+Golf, Skyjo and poker against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -29,6 +29,7 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 - `grid.js`: rules shared by the games of swapping cards in a grid, Golf and Skyjo
 - `computer.js`: computer player shared by those games
 - `duel.js`, `duel.css`: page shared by those games
+- `money.css`: styles shared by the games played for money, blackjack and poker
 - `history.js`: finished games of each card game, saved in the browser's local storage
 - `golf/`: six-card golf
   - `src/game.js`: rules and game state
@@ -46,6 +47,10 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
   - `src/ui.js`: browser interface
 - `blackjack/`: blackjack against the dealer, with play money
   - `src/game.js`: rules and game state
+  - `src/ui.js`: browser interface
+- `poker/`: five-card draw poker, with play money
+  - `src/game.js`: rules and game state
+  - `src/ai.js`: computer player
   - `src/ui.js`: browser interface
 
 To add a game, give it its own folder with an `index.html`, and link to it from the landing page.

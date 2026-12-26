@@ -6,6 +6,8 @@ const cardUrl = (name) => `../assets/cards/${name}.svg`;
 
 export const $ = (id) => document.getElementById(id);
 
+export const dollars = (amount) => `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+
 /** Random source, fixed by the `seed` URL option. */
 export const rng = params.has('seed') ? seededRng(Number(params.get('seed'))) : Math.random;
 

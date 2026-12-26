@@ -1,14 +1,12 @@
 import {
   BET_STEP, canChangeBet, canDouble, canSplit, changeBet, createGame, deal, dealerStep, double, handValue, hit, isActive, split, stand,
 } from './game.js';
-import { $, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
+import { $, dollars, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const PAUSE_MS = 700;
 const RESULT_NAMES = { blackjack: 'Won', win: 'Won', push: 'Push', lose: 'Lost', bust: 'Lost' };
 
 let game = createGame({ rng });
-
-const dollars = (amount) => `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
 
 /** Lays out cards in a row. `isUp` tells whether the card at an index is face up. */
 function cardRow(cards, label, isUp = () => true) {

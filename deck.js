@@ -4,7 +4,8 @@ const RANK_NAMES = { A: 'ace', T: '10', J: 'jack', Q: 'queen', K: 'king' };
 export const SUIT_NAMES = { S: 'spades', H: 'hearts', D: 'diamonds', C: 'clubs' };
 
 export const makeDeck = () => SUITS.flatMap((suit) => RANKS.map((rank) => rank + suit));
-export const cardName = ([rank, suit]) => `${RANK_NAMES[rank] ?? rank} of ${SUIT_NAMES[suit]}`;
+export const rankName = (rank) => RANK_NAMES[rank] ?? rank;
+export const cardName = ([rank, suit]) => `${rankName(rank)} of ${SUIT_NAMES[suit]}`;
 
 /** Deterministic random source (mulberry32) for reproducible games. */
 export function seededRng(seed) {
