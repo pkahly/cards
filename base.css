@@ -1,0 +1,19 @@
+/* Shared by the landing page and every game. */
+:root { --gold: #fcd34d; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: radial-gradient(#1f7a45, #14532d) fixed;
+  color: #fff;
+  font: 16px/1.3 system-ui, sans-serif;
+}
+
+h1 { font-size: 1.2rem; }
+a { color: inherit; }
+:is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

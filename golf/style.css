@@ -1,0 +1,149 @@
+:root {
+  --gap: 8px;
+  --ratio: 1.4;
+  --scoreboard: 56px;
+  /* Portrait: three cards across, five rows down. */
+  --card: min(130px, (100vw - 2 * var(--scoreboard) - 24px) / 3, (100dvh - 250px) / (5 * var(--ratio)));
+}
+
+body { height: 100dvh; overflow: hidden; }
+header { display: flex; align-items: center; gap: var(--gap); padding: 6px 12px; }
+h2 { font-size: .9rem; line-height: 20px; text-align: center; }
+#games { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 -6px 0 -10px; }
+#games svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+#round { flex: 1; font-size: .9rem; }
+
+button { font: inherit; touch-action: manipulation; }
+button:not(.card) {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid #ffffff80;
+  border-radius: 8px;
+  background: #0003;
+  color: inherit;
+  cursor: pointer;
+}
+
+main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 0;
+}
+
+.grid, .piles {
+  display: grid;
+  grid-template-columns: repeat(3, var(--card));
+  gap: var(--gap);
+}
+.piles { position: relative; grid-template-columns: repeat(2, var(--card)); row-gap: 0; margin-top: 24px; }
+.piles span { font-size: .75rem; line-height: 16px; text-align: center; }
+
+.card {
+  width: var(--card);
+  height: calc(var(--card) * var(--ratio));
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--card) * .05);
+  background: #0002 center / 100% 100% no-repeat;
+  box-shadow: 0 1px 4px #0006;
+}
+.card.empty { box-shadow: inset 0 0 0 2px #ffffff40; }
+.card:enabled { cursor: pointer; box-shadow: 0 0 0 3px var(--gold); }
+.card.cleared { animation: clear .8s ease-in forwards; }
+@keyframes clear { 50% { opacity: 1; } to { opacity: 0; } }
+.card.changed { box-shadow: 0 0 0 3px #7dd3fc; }
+
+/* The card in hand, enlarged over the piles. */
+#held {
+  position: absolute;
+  top: calc(var(--card) * var(--ratio) / 2);
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+.piles:has(#held:not([hidden])) span { visibility: hidden; }
+#drawn {
+  width: calc(var(--card) * 1.4);
+  height: calc(var(--card) * 1.4 * var(--ratio));
+  box-shadow: 0 4px 16px #000a;
+}
+button#trash {
+  position: absolute;
+  top: calc(50% - 24px);
+  left: calc(100% + var(--gap));
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #b91c1c;
+  box-shadow: 0 2px 8px #000a;
+}
+#trash svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (hover: hover) { .card:enabled:hover { transform: translateY(-3px); } }
+
+/* Portrait: totals on the left and live counts on the right, beside each player's cards. */
+.scoreboard {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--scoreboard);
+  padding-block: calc(var(--card) * var(--ratio));
+  text-align: center;
+}
+.scoreboard.live { inset: 0 0 0 auto; }
+.scoreboard dt { font-size: .65rem; }
+.scoreboard dt span { position: absolute; clip-path: inset(50%); }
+.scoreboard dd { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px 12px;
+  text-align: center;
+}
+button#action { flex-shrink: 0; min-height: 44px; border: 0; background: var(--gold); color: #1c1917; font-weight: 600; }
+
+dialog {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c1917;
+}
+dialog::backdrop { background: #0009; }
+dialog h2 { margin-bottom: 8px; font-size: 1.1rem; }
+dialog ul { margin: 8px 0; padding-left: 20px; }
+dialog form { margin-top: 12px; text-align: center; }
+dialog button:not(.card) { min-height: 44px; background: #14532d; color: #fff; }
+table { width: 100%; border-collapse: collapse; text-align: center; }
+th, td { padding: 3px; border-bottom: 1px solid #ddd; }
+
+/* Wide: opponent, piles and player side by side. */
+@media (min-aspect-ratio: 1/1) {
+  :root { --scoreboard: 48px; --card: min(150px, (100vw - 2 * var(--scoreboard) - 200px) / 9, (100dvh - 160px) / (2 * var(--ratio))); }
+  main { flex-direction: row; }
+  /* Side margins leave room for the trash button. */
+  .piles { margin: 0 calc((var(--card) + var(--gap)) / 2); }
+  .scoreboard { position: static; justify-content: center; gap: 16px; padding: 0; }
+  .scoreboard dt span { position: static; display: block; clip-path: none; }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-width: 1000px) and (min-height: 600px) {
+  :root { --scoreboard: 90px; }
+  .scoreboard dt { font-size: 1rem; }
+  .scoreboard dd { font-size: 2.25rem; }
+}

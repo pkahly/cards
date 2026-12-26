@@ -1,0 +1,21 @@
+main { width: 100%; max-width: 720px; margin: auto; padding: 24px 16px; text-align: center; }
+h1 { margin-bottom: 20px; font-size: 1.75rem; }
+
+ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0; list-style: none; }
+li a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 208px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #ffffff80;
+  border-radius: 12px;
+  background: #0003;
+  text-decoration: none;
+}
+li img { border-radius: 16px; }
+li strong { font-size: 1.25rem; }
+li span { font-size: .9rem; }
+
+@media (hover: hover) { li a:hover { border-color: var(--gold); } }
