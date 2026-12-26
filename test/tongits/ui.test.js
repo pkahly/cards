@@ -111,7 +111,7 @@ test('the discard is taken into a meld on the table', async (t) => {
   const before = (await hand(page)).length;
   await page.click('#discard-pile');
   if (await page.locator('#player-melds .meld').count() === 0) {
-    assert.match(await page.innerText('#status'), /^Select the cards to meld/);
+    assert.match(await page.innerText('#status'), /^Select the cards to make a bahay/);
     return;
   }
   assert.ok((await labels(page, '#player-melds')).includes(card));
@@ -155,6 +155,19 @@ test('cards are laid off by selecting them, then a meld', async (t) => {
     await page.close();
   }
   assert.fail('never laid off');
+});
+
+test('actions have their Philippine names', async (t) => {
+  const { page } = await dealWhere(t, async (p) => {
+    if (await canDraw(p)) await p.click('#stock');
+    return selectMeld(p);
+  });
+  assert.equal(await page.innerText('#meld'), 'Bahay');
+  assert.match(await page.innerText('#status'), /Lay a bahay, sapaw, or select a card to discard\.$/);
+  await page.click('#meld');
+  assert.match(await page.locator('#player-melds .meld').getAttribute('aria-label'), /^Your bahay: /);
+  const words = async () => (await page.locator('body').textContent()).match(/\b(meld|lay(s|ing)? off|laid off|burned)\w*/gi) ?? [];
+  assert.deepEqual(await words(), ['melds', 'lay off', 'burned'], 'only the rules explain the English names');
 });
 
 test('sorting switches between ranks and suits', async (t) => {
@@ -210,8 +223,8 @@ for (const viewport of VIEWPORTS) {
     // The longest texts and widest rows.
     await page.evaluate(() => {
       const $ = (id) => document.getElementById(id);
-      $('right-label').textContent = 'Maria: $125 (−$45) · 104 points · burned';
-      $('left-label').textContent = 'Jose: $125 (−$45) · 104 points · burned';
+      $('right-label').textContent = 'Maria: $125 (−$45) · 104 points · sunog';
+      $('left-label').textContent = 'Jose: $125 (−$45) · 104 points · sunog';
       $('status').textContent = 'You called Draw. You win with 14 points. Win the next hand to take the $120 side pot.';
       const card = '<span class="card filled"></span>';
       const melds = [3, 4, 5, 4].map((n) => `<button class="meld fan">${card.repeat(n)}</button>`).join('');
@@ -219,14 +232,14 @@ for (const viewport of VIEWPORTS) {
     });
     await check();
     await page.evaluate(() => {
-      document.getElementById('status').textContent = 'Meld, lay off, or select a card to discard.';
+      document.getElementById('status').textContent = 'Lay a bahay, sapaw, or select a card to discard.';
       document.getElementById('action').hidden = true;
       for (const id of ['playing', 'sort', 'meld', 'discard', 'tongit']) document.getElementById(id).hidden = false;
       for (const id of ['fold', 'challenge', 'call-draw']) document.getElementById(id).hidden = true;
     });
     await check();
     await page.evaluate(() => {
-      document.getElementById('status').textContent = 'Jose discards the queen of diamonds. Draw, or select cards to meld with it, then tap it.';
+      document.getElementById('status').textContent = 'Jose discards the queen of diamonds. Draw, or select cards to make a bahay with it, then tap it.';
       for (const id of ['meld', 'discard', 'tongit']) document.getElementById(id).hidden = true;
       document.getElementById('call-draw').hidden = false;
     });

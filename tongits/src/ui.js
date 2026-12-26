@@ -44,10 +44,10 @@ const says = (seat, verb) => `${SEATS[seat].name} ${seat === HUMAN ? verb.replac
 const ACTIONS = {
   draw: () => 'draws',
   take: ({ card }) => `takes ${the(card)}`,
-  meld: ({ hidden }) => (hidden ? 'lays four of a kind face down' : 'melds'),
+  meld: ({ hidden }) => (hidden ? 'lays four of a kind face down' : 'lays a bahay'),
   layOff: ({ cards, owner, player }) => {
     const whose = owner === HUMAN ? 'your' : owner === player ? 'their own' : `${SEATS[owner].name}'s`;
-    return `lays off ${cards.map(the).join(' and ')} on ${whose} meld`;
+    return `sapaws ${cards.map(the).join(' and ')} on ${whose} bahay`;
   },
   discard: ({ card }) => `discards ${the(card)}`,
   callDraw: () => 'calls Draw',
@@ -80,10 +80,10 @@ function promptText() {
     return `${resultText(result)}${lastWinner === HUMAN && pot > 0 ? ` Win again to take the ${dollars(pot)} side pot.` : ''}`;
   }
   if (phase === 'respond') return 'Fold, or challenge?';
-  if (phase === 'play') return 'Meld, lay off, or select a card to discard.';
+  if (phase === 'play') return 'Lay a bahay, sapaw, or select a card to discard.';
   const options = takeOptions(game).length;
   if (options === 0) return 'Your turn: tap the stock to draw.';
-  return options === 1 ? 'Draw, or tap it to meld it.' : 'Draw, or select cards to meld with it, then tap it.';
+  return options === 1 ? 'Draw, or tap it to make a bahay.' : 'Draw, or select cards to make a bahay with it, then tap it.';
 }
 
 function statusText() {
@@ -102,7 +102,7 @@ function labelText(seat) {
     parts[0] += ` (${change < 0 ? '−' : '+'}${dollars(Math.abs(change))})`;
   }
   if (game.hands > 0) parts.push(seat === HUMAN || result ? plural(arrange(hand).points, 'point') : plural(hand.length, 'card'));
-  if (result && melds.length === 0 && seat !== result.winner) parts.push('burned');
+  if (result && melds.length === 0 && seat !== result.winner) parts.push('sunog');
   return parts.join(' · ');
 }
 
@@ -116,12 +116,12 @@ function makeCard(card, up, label) {
 function makeMeld(target, seat) {
   const element = document.createElement('button');
   const up = !target.hidden || seat === HUMAN || isOver();
-  element.append(...target.cards.map((card) => makeCard(card, up, 'Meld')));
+  element.append(...target.cards.map((card) => makeCard(card, up, 'Bahay')));
   element.type = 'button';
   element.className = 'meld fan';
   element.classList.toggle('secret', target.hidden && up);
   const contents = up ? target.cards.map(cardName).join(', ') : 'four of a kind, face down';
-  element.setAttribute('aria-label', `${seat === HUMAN ? 'Your' : `${SEATS[seat].name}'s`} meld: ${contents}`);
+  element.setAttribute('aria-label', `${seat === HUMAN ? 'Your' : `${SEATS[seat].name}'s`} bahay: ${contents}`);
   element.disabled = !isMyTurn() || !canLayOff(game, [...selected], target);
   element.addEventListener('click', () => act(() => layOff(game, [...selected], target)));
   return element;
@@ -195,7 +195,7 @@ function take() {
   const matches = options.filter((cards) => cards.length === selected.size && cards.every((card) => selected.has(card)));
   const [cards] = selected.size === 0 && options.length === 1 ? options : matches;
   if (cards) takeDiscard(game, cards);
-  else hint = `Select the cards to meld with ${the(game.discards.at(-1))}, then tap it.`;
+  else hint = `Select the cards to make a bahay with ${the(game.discards.at(-1))}, then tap it.`;
 }
 
 const onClick = (id, action) => $(id).addEventListener('click', () => act(action));
