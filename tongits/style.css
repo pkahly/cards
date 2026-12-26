@@ -1,0 +1,83 @@
+body {
+  --lift: 6px;
+  /* Portrait: the hand in two rows of seven. */
+  --space: calc(var(--page-height) - 290px);
+  --card: min(90px, (var(--page-width) - 24px - 6 * var(--gap)) / 7, var(--space) / (6 * var(--ratio)));
+  --table-card: min(80px, 1.1 * var(--card), (var(--space) - 2 * var(--ratio) * var(--card)) / (4 * var(--ratio)));
+  --gap: 6px;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template: "right" "left" "piles" "label" "melds" "hand" / minmax(0, 1fr);
+  align-content: space-evenly;
+  min-height: 0;
+  padding: 0 12px;
+}
+:is(#right, #left, #player-melds) { min-width: 0; }
+#right { grid-area: right; }
+#left { grid-area: left; }
+#piles { grid-area: piles; }
+#player-label { grid-area: label; }
+#player-melds { grid-area: melds; }
+#player { grid-area: hand; }
+
+.row, .melds, #piles { display: flex; justify-content: center; gap: 10px; height: calc(var(--table-card) * var(--ratio)); }
+.row .melds:empty { display: none; }
+#piles > div { position: relative; }
+#stock-count {
+  position: absolute;
+  inset: auto 0 4px;
+  width: fit-content;
+  margin: auto;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #000a;
+  font-size: .75rem;
+  pointer-events: none;
+}
+:is(.row, .melds, #piles) .card { --card: var(--table-card); }
+
+/* Overlapping cards, which move closer together when there is little room. */
+.fan {
+  --strip: calc(var(--table-card) * .34);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--strip));
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-right: var(--table-card);
+}
+/* The last card, in full view. */
+.fan > :last-child { position: absolute; top: 0; right: 0; }
+.fan:has(> .down) { --strip: calc(var(--table-card) * .12); flex-shrink: 8; }
+.fan:empty { display: none; }
+button.meld:not(.card) { min-height: 0; padding: 0 var(--table-card) 0 0; border: 0; border-radius: 4px; background: none; opacity: 1; }
+button.meld:enabled { box-shadow: 0 0 0 3px var(--gold); }
+/* Your own secret four. */
+.meld.secret .card { filter: brightness(.7); }
+
+#player { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--lift) + 2px) var(--gap); min-height: calc(2 * var(--card) * var(--ratio) + var(--lift) + 2px); margin-top: calc(var(--lift) + 2px); }
+#player .card, #piles .card:enabled { cursor: pointer; }
+#piles .card:enabled { box-shadow: 0 0 0 3px var(--gold); }
+.card.changed { box-shadow: 0 0 0 3px #7dd3fc; }
+.card[aria-pressed=true] { transform: translateY(calc(-1 * var(--lift))); box-shadow: 0 0 0 3px var(--gold); }
+
+#status { font-size: .9rem; }
+.controls button { padding-inline: 10px; }
+
+/* Wide: rivals side by side, the piles beside your melds, and the hand in one row. */
+@media (min-aspect-ratio: 1/1) {
+  body {
+    --space: calc(var(--page-height) - 184px);
+    --card: min(110px, (var(--page-width) - 24px - 12 * var(--gap)) / 13, var(--space) / (3 * var(--ratio)));
+    --table-card: min(110px, (var(--space) - var(--ratio) * var(--card)) / (2 * var(--ratio)));
+  }
+  main { grid-template: "left left right right" "piles melds melds melds" "label label label label" "hand hand hand hand" / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+  #player { flex-wrap: nowrap; min-height: calc(var(--card) * var(--ratio)); }
+  #player-melds { justify-content: flex-start; }
+  .controls { flex: none; flex-wrap: nowrap; }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 700px) { #status { font-size: .8rem; } }

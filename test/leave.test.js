@@ -20,6 +20,7 @@ const GAMES = [
   } },
   { path: 'blackjack/', play: (page) => page.click('#action') },
   { path: 'poker/', play: (page) => page.click('#action') },
+  { path: 'tongits/', play: (page) => page.click('#action') },
 ];
 
 let browser;

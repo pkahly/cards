@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background fills the square and the art stays in the central 80% circle, so launchers can crop to any shape. -->
+  <defs><radialGradient id="felt"><stop stop-color="#1f7a45"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <!-- A meld of three cards. -->
+  <g fill="#fff" stroke="#14532d" stroke-width="6">
+    <rect x="176" y="136" width="160" height="232" rx="16" transform="rotate(-22 256 420)"/>
+    <rect x="176" y="136" width="160" height="232" rx="16" transform="rotate(22 256 420)"/>
+    <rect x="176" y="136" width="160" height="232" rx="16"/>
+  </g>
+  <!-- The eight-rayed sun of the Philippine flag. -->
+  <g fill="#f59e0b">
+    <circle cx="256" cy="252" r="30"/>
+    <g id="rays">
+      <path id="ray" d="M246 214L256 182L266 214Z"/>
+      <use href="#ray" transform="rotate(45 256 252)"/>
+      <use href="#ray" transform="rotate(90 256 252)"/>
+      <use href="#ray" transform="rotate(135 256 252)"/>
+    </g>
+    <use href="#rays" transform="rotate(180 256 252)"/>
+  </g>
+</svg>

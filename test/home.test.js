@@ -10,6 +10,7 @@ const GAMES = [
   ['FreeCell', 'freecell/', '[data-card]'],
   ['Blackjack', 'blackjack/', '#action'],
   ['Poker', 'poker/', '#action'],
+  ['Tong-its', 'tongits/', '#action'],
 ];
 
 let browser;

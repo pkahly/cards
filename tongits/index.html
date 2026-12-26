@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Tong-its</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+  <link rel="stylesheet" href="../base.css?v=30532327db">
+  <link rel="stylesheet" href="../game.css?v=30532327db">
+  <link rel="stylesheet" href="../money.css?v=30532327db">
+  <link rel="stylesheet" href="style.css?v=30532327db">
+  <script type="importmap">
+    { "imports": {
+      "./src/ai.js": "./src/ai.js?v=30532327db",
+      "./src/game.js": "./src/game.js?v=30532327db",
+      "../deck.js": "../deck.js?v=30532327db",
+      "../page.js": "../page.js?v=30532327db"
+    } }
+  </script>
+  <script type="module" src="src/ui.js?v=30532327db"></script>
+</head>
+<body>
+  <header>
+    <a id="games" href="../" aria-label="All games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1>Tong-its</h1>
+    <span id="pot" class="money"></span>
+    <button id="rules-button" type="button">Rules</button>
+  </header>
+
+  <main>
+    <section id="right" aria-labelledby="right-label">
+      <h2 id="right-label"></h2>
+      <div class="row"><div id="right-hand" class="fan"></div><div id="right-melds" class="melds"></div></div>
+    </section>
+    <section id="left" aria-labelledby="left-label">
+      <h2 id="left-label"></h2>
+      <div class="row"><div id="left-hand" class="fan"></div><div id="left-melds" class="melds"></div></div>
+    </section>
+    <div id="piles">
+      <div><button id="stock" type="button"></button><span id="stock-count"></span></div>
+      <div class="discards"><button id="discard-pile" type="button"></button></div>
+    </div>
+    <h2 id="player-label"></h2>
+    <div id="player-melds" class="melds"></div>
+    <div id="player" role="group" aria-labelledby="player-label"></div>
+  </main>
+
+  <footer>
+    <p id="status" role="status"></p>
+    <div class="controls">
+      <button id="action" type="button"></button>
+    </div>
+    <div id="playing" class="controls" hidden>
+      <button id="sort" type="button">Sort</button>
+      <button id="call-draw" type="button">Call Draw</button>
+      <button id="meld" type="button">Meld</button>
+      <button id="discard" type="button">Discard</button>
+      <button id="tongit" type="button">Tongit!</button>
+      <button id="fold" type="button">Fold</button>
+      <button id="challenge" type="button">Challenge</button>
+    </div>
+  </footer>
+
+  <dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-text">
+    <h2 id="leave-title">Leave this game?</h2>
+    <p id="leave-text">Your progress will be lost.</p>
+    <form method="dialog">
+      <button>Keep playing</button>
+      <button value="leave">Leave</button>
+    </form>
+  </dialog>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Rules</h2>
+    <p>Match your cards in melds, and hold the fewest points in loose cards. Aces are 1, face cards 10. A meld is three or four of a rank, or a run of three or more in one suit, with aces low.</p>
+    <ul>
+      <li>Draw from the stock, or take the discard to meld it at once with two or more cards from your hand. End your turn with a discard.</li>
+      <li>In between, you can meld, or lay off: select cards, then tap any meld they fit. Your first meld opens your hand. Four of a kind goes face down.</li>
+      <li><strong>Tongit:</strong> win at once when you have no loose cards.</li>
+      <li><strong>Draw:</strong> once open, call it before drawing to end the hand. Open rivals fold or challenge, and the fewest points win. Challengers win ties. You must wait a turn after anyone lays off on your melds.</li>
+      <li>If the stock runs out, the open hand with the fewest points wins.</li>
+    </ul>
+    <p>Each loser pays the winner $5, or $15 for Tongit or a challenged Draw. Add $5 for each of the winner's own aces, $15 for each four of a kind held or face down, and $5 if the loser never opened.</p>
+    <p>Everyone starts with $100 and adds $10 to the side pot each hand. Win two hands in a row to take it. The game ends when a player has no money.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>
