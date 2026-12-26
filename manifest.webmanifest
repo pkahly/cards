@@ -1,7 +1,7 @@
 {
   "name": "Cards",
   "short_name": "Cards",
-  "description": "Golf against the computer, and solitaire.",
+  "description": "Golf against the computer, solitaire and FreeCell.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

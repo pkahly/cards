@@ -1,12 +1,12 @@
 main { width: 100%; max-width: 720px; margin: auto; padding: 24px 16px; text-align: center; }
 h1 { margin-bottom: 20px; font-size: 1.75rem; }
 
-ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0; list-style: none; }
+ul { display: grid; grid-template-columns: repeat(3, minmax(0, 208px)); justify-content: center; gap: 16px; padding: 0; list-style: none; }
 li a {
   display: grid;
+  align-content: start;
   justify-items: center;
   gap: 4px;
-  width: 208px;
   height: 100%;
   padding: 16px;
   border: 1px solid #ffffff80;
@@ -17,5 +17,13 @@ li a {
 li img { border-radius: 16px; }
 li strong { font-size: 1.25rem; }
 li span { font-size: .9rem; }
+
+/* Narrow: one game to a row, with its name beside its icon. */
+@media (max-width: 519px) {
+  ul { grid-template-columns: minmax(0, 320px); }
+  li a { grid-template-columns: auto 1fr; align-content: center; justify-items: start; column-gap: 16px; text-align: start; }
+  li img { grid-row: span 2; }
+  li strong { align-self: end; }
+}
 
 @media (hover: hover) { li a:hover { border-color: var(--gold); } }

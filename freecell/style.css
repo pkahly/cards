@@ -1,0 +1,8 @@
+body { --columns: 8; --across: 12; --spacing: 102px; }
+
+#cells { grid-area: side; display: grid; grid-template-columns: repeat(4, var(--card)); gap: var(--gap); }
+
+/* Wide: matches table.css. */
+@media (min-aspect-ratio: 1/1), (orientation: portrait) and (hover: none) and (pointer: coarse) {
+  #cells { grid-template-columns: repeat(2, var(--card)); align-content: start; }
+}

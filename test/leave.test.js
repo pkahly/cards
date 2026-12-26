@@ -9,6 +9,10 @@ const GAMES = [
     await page.click('#player button:nth-child(1)');
   } },
   { path: 'solitaire/', play: (page) => page.click('#stock') },
+  { path: 'freecell/', play: async (page) => {
+    await page.locator('[data-pile="0"] [data-card]').last().click();
+    await page.locator('#cells button').first().click();
+  } },
 ];
 
 let browser;

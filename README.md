@@ -1,6 +1,6 @@
 # Cards
 
-Golf against the computer, and solitaire, for desktop and phone browsers. No build step or runtime dependencies.
+Golf against the computer, solitaire and FreeCell, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -24,12 +24,17 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 - `base.css`, `assets/`: styles, card art and app icons shared by every page
 - `game.css`, `page.js`: styles and browser helpers shared by the games
 - `deck.js`: cards, shuffling and seeded randomness
+- `patience.js`: rules shared by the solitaire games
+- `table.js`, `table.css`: page shared by the solitaire games, always in landscape on touch screens
 - `history.js`: finished games of each card game, saved in the browser's local storage
 - `golf/`: six-card golf
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer player
   - `src/ui.js`: browser interface
-- `solitaire/`: Klondike solitaire, always in landscape on touch screens
+- `solitaire/`: Klondike solitaire
+  - `src/game.js`: rules and game state
+  - `src/ui.js`: browser interface
+- `freecell/`: FreeCell
   - `src/game.js`: rules and game state
   - `src/ui.js`: browser interface
 

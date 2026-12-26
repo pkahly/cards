@@ -4,6 +4,7 @@ import { globSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { read, serve } from './site.js';
+import { PHONE } from './table.js';
 
 // In an installed Android app, 100dvh can include the navigation bar that covers the page's end.
 for (const file of globSync('{*.css,*/style.css}', { cwd: fileURLToPath(new URL('../', import.meta.url)) })) {
@@ -12,7 +13,7 @@ for (const file of globSync('{*.css,*/style.css}', { cwd: fileURLToPath(new URL(
   });
 }
 
-for (const [game, options] of [['golf', {}], ['solitaire', { hasTouch: true, isMobile: true }]]) {
+for (const [game, options] of [['golf', {}], ['solitaire', PHONE], ['freecell', PHONE]]) {
   test(`${game} keeps above a navigation bar that covers the viewport's end`, async (t) => {
     const [browser, site] = await Promise.all([chromium.launch(), serve()]);
     t.after(() => { site.close(); return browser.close(); });

@@ -1,0 +1,103 @@
+/*
+ * Shared by the games played on a table of piles: one group of piles at the side, the foundations and the columns.
+ * Each game sets --columns, how many columns it has, and for wide screens --across, the
+ * width of the whole table in cards, and --spacing, the gaps and padding across it.
+ */
+body {
+  /* The space inside the safe areas. */
+  --width: calc(var(--page-width) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  --height: calc(var(--page-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --gap: 4px;
+  --card-height: calc(var(--card) * var(--ratio));
+  /* Portrait: the columns below the other piles. */
+  --card: min(120px, (var(--width) - 16px - (var(--columns) - 1) * var(--gap)) / var(--columns), var(--height) * .17 / var(--ratio));
+}
+
+#moves { flex: 1; font-size: .9rem; }
+button:disabled:not(.card) { opacity: .5; cursor: default; }
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template: "side foundations" auto "tableau tableau" minmax(0, 1fr) / auto auto;
+  gap: 12px var(--gap);
+  justify-content: center;
+  min-height: 0;
+  padding: 4px 8px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#foundations { grid-area: foundations; display: grid; grid-template-columns: repeat(4, var(--card)); gap: var(--gap); }
+#tableau { grid-area: tableau; display: grid; grid-template: minmax(0, 1fr) / repeat(var(--columns), var(--card)); gap: var(--gap); }
+
+.pile { position: relative; height: var(--card-height); }
+.pile .card { position: absolute; top: 0; left: 0; }
+
+/* Columns squeeze their cards together to fit the height. */
+#tableau .pile { height: 100%; container-type: size; }
+#tableau [data-card] {
+  top: calc(var(--position) * min(var(--card-height) * .28, (100cqh - var(--card-height)) / var(--length)));
+}
+
+.card:enabled { cursor: pointer; }
+/* Taps on a card that cannot be picked up reach its pile. */
+.pile .card:disabled { pointer-events: none; }
+.card { box-shadow: 0 0 3px #0008; }
+.card.selected { box-shadow: 0 0 0 3px #7dd3fc; }
+.card.target { box-shadow: 0 0 0 3px var(--gold); }
+.pile:has(.dragging) { z-index: 1; }
+.dragging { cursor: grabbing; }
+#rules-title { outline: 0; }
+
+[data-suit]::before {
+  color: #ffffff60;
+  font-size: calc(var(--card) * .6);
+  line-height: 1;
+}
+[data-suit=S]::before { content: "\2660\FE0E"; }
+[data-suit=H]::before { content: "\2665\FE0E"; }
+[data-suit=D]::before { content: "\2666\FE0E"; }
+[data-suit=C]::before { content: "\2663\FE0E"; }
+
+footer { min-height: 52px; }
+#status { flex: 1; font-size: .9rem; }
+
+#new form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* Wide: the columns between the other piles. */
+@media (min-aspect-ratio: 1/1), (orientation: portrait) and (hover: none) and (pointer: coarse) {
+  body { --gap: 6px; --card: min(130px, (var(--width) - var(--spacing)) / var(--across), var(--height) * .26 / var(--ratio)); }
+  main { grid-template: "side tableau foundations" minmax(0, 1fr) / auto auto auto; gap: 12px 16px; }
+  #foundations { grid-template-columns: repeat(2, var(--card)); align-content: start; }
+}
+
+/* A touch screen held upright: turn the page a quarter clockwise, so it always plays in landscape. */
+@media (orientation: portrait) and (hover: none) and (pointer: coarse) {
+  body {
+    --width: calc(var(--page-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    --height: calc(var(--page-width) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+  body {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: var(--page-height);
+    height: var(--page-width);
+    min-height: 0;
+    padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top);
+    transform: translateX(var(--page-width)) rotate(90deg);
+    transform-origin: 0 0;
+  }
+  /* An open dialog is outside the body's transform. */
+  dialog {
+    inset: 50% auto auto 50%;
+    width: min(420px, var(--width) - 24px);
+    max-width: none;
+    max-height: calc(var(--page-width) - 24px);
+    margin: 0;
+    translate: -50% -50%;
+    rotate: 90deg;
+  }
+  #rules { width: min(680px, var(--width) - 24px); }
+}

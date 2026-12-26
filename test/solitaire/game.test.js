@@ -4,20 +4,10 @@ import { makeDeck, seededRng } from '../../deck.js';
 import {
   canFinish, canMove, COLUMNS, createGame, draw, finishStep, isActive, isMovable, isWon, move, SUITS, undo,
 } from '../../solitaire/src/game.js';
+import { allCards, names, setPiles, suitRun } from '../piles.js';
 import { findPlay } from './player.js';
 
-const cards = (text, up = true) => text.split(' ').filter(Boolean).map((card) => ({ card, up }));
-
-/** Builds a game from face-up cards by pile; piles not given are empty. */
-function setUp(piles, drawCount = 1) {
-  const game = createGame({ drawCount });
-  for (const pile of Object.keys(game.piles)) game.piles[pile] = cards(piles[pile] ?? '', pile !== 'stock');
-  return game;
-}
-
-const names = (game, pile) => game.piles[pile].map(({ card }) => card).join(' ');
-const allCards = (game) => Object.values(game.piles).flat().map(({ card }) => card).sort();
-const suitRun = (suit, length = 13) => [...'A23456789TJQK'].slice(0, length).map((rank) => rank + suit).join(' ');
+const setUp = (piles, drawCount = 1) => setPiles(createGame({ drawCount }), piles);
 
 test('deals columns of one to seven cards with only the last face up', () => {
   const game = createGame({ rng: seededRng(1) });
