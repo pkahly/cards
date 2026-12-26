@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeDeck, seededRng } from '../../deck.js';
 import {
-  canFinish, canMove, COLUMNS, createGame, draw, finishStep, isMovable, isWon, move, SUITS, undo,
+  canFinish, canMove, COLUMNS, createGame, draw, finishStep, isActive, isMovable, isWon, move, SUITS, undo,
 } from '../../solitaire/src/game.js';
 import { findPlay } from './player.js';
 
@@ -150,3 +150,13 @@ for (const drawCount of [1, 3]) {
     assert.deepEqual(allCards(game), makeDeck().sort());
   });
 }
+
+test('a game is active once a move stands, until it is won', () => {
+  const game = createGame({ rng: seededRng(1) });
+  assert.equal(isActive(game), false);
+  draw(game);
+  assert.equal(isActive(game), true);
+  undo(game);
+  assert.equal(isActive(game), false);
+  assert.equal(isActive(findPlay().game), false);
+});

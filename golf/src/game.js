@@ -55,10 +55,13 @@ function deal(game) {
 }
 
 export function createGame({ rounds = 9, rng = Math.random } = {}) {
-  const game = { rounds, rng, round: 1, totals: [0, 0], history: [] };
+  const game = { rounds, rng, round: 1, turns: 0, totals: [0, 0], history: [] };
   deal(game);
   return game;
 }
+
+/** Whether leaving would lose progress. */
+export const isActive = (game) => game.turns > 0 && game.phase !== 'gameOver';
 
 export function drawStock(game) {
   assertPhase(game, 'draw');
@@ -105,6 +108,7 @@ export function flipCard(game, index) {
 }
 
 function endTurn(game) {
+  game.turns++;
   game.drawn = null;
   if (game.closer === null && allUp(game.grids[game.turn])) game.closer = game.turn;
   game.turn = 1 - game.turn;

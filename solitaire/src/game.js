@@ -77,6 +77,9 @@ export function move(game, from, to) {
 
 export const isWon = ({ piles }) => SUITS.every((suit) => piles[suit].length === RANKS.length);
 
+/** Whether leaving would lose progress. */
+export const isActive = (game) => game.moves > 0 && !isWon(game);
+
 /**
  * Whether `finishStep` is sure to win: every column card is face up, and every
  * other card can be reached, which drawing three does not guarantee.

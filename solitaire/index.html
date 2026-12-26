@@ -8,17 +8,17 @@
   <link rel="icon" href="icon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
-  <link rel="stylesheet" href="../base.css?v=99909c9790">
-  <link rel="stylesheet" href="../game.css?v=99909c9790">
-  <link rel="stylesheet" href="style.css?v=99909c9790">
+  <link rel="stylesheet" href="../base.css?v=396cf7e505">
+  <link rel="stylesheet" href="../game.css?v=396cf7e505">
+  <link rel="stylesheet" href="style.css?v=396cf7e505">
   <script type="importmap">
     { "imports": {
-      "./src/game.js": "./src/game.js?v=99909c9790",
-      "../deck.js": "../deck.js?v=99909c9790",
-      "../page.js": "../page.js?v=99909c9790"
+      "./src/game.js": "./src/game.js?v=396cf7e505",
+      "../deck.js": "../deck.js?v=396cf7e505",
+      "../page.js": "../page.js?v=396cf7e505"
     } }
   </script>
-  <script type="module" src="src/ui.js?v=99909c9790"></script>
+  <script type="module" src="src/ui.js?v=396cf7e505"></script>
 </head>
 <body>
   <header>
@@ -52,6 +52,15 @@
       <button value="1">Draw one</button>
       <button value="3">Draw three</button>
       <button value="">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-text">
+    <h2 id="leave-title">Leave this game?</h2>
+    <p id="leave-text">Your progress will be lost.</p>
+    <form method="dialog">
+      <button>Keep playing</button>
+      <button value="leave">Leave</button>
     </form>
   </dialog>
 

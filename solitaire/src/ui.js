@@ -1,6 +1,6 @@
 import * as solitaire from './game.js';
 import { cardName, makeDeck, SUIT_NAMES } from '../../deck.js';
-import { $, pause, preloadCards, rng, showCard } from '../../page.js';
+import { $, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const { COLUMNS, SUITS } = solitaire;
 const FINISH_PAUSE_MS = 80;
@@ -261,5 +261,6 @@ $('new').addEventListener('submit', (event) => {
 });
 $('rules-button').addEventListener('click', () => $('rules').showModal());
 
+warnBeforeLeaving(() => solitaire.isActive(game));
 preloadCards();
 newGame(1);

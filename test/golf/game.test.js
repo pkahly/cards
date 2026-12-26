@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createGame, flipCard, drawStock, takeDiscard, swapDrawn, releaseDrawn,
-  nextRound, scoreGrid, cardValue,
+  nextRound, scoreGrid, cardValue, isActive,
 } from '../../golf/src/game.js';
 import { seededRng } from '../../deck.js';
 
@@ -218,4 +218,25 @@ test('score counts only face-up cards', () => {
   assert.equal(scoreGrid(grid('9S 3H 4D 8D 5C 6C', [0, 4])), 14);
   assert.equal(scoreGrid(grid('9S 3H 4D 9D 5C 6C', [0, 1])), 12);
   assert.equal(scoreGrid(grid('9S 3H 4D 9D 5C 6C', [0, 1, 3])), 3);
+});
+
+test('a game is active from the end of the first turn until it is over', () => {
+  const g = ready({ rounds: 2 });
+  assert.equal(isActive(g), false);
+  discardAndFlip(g, 3);
+  assert.equal(isActive(g), true);
+  const over = ready({ rounds: 1 });
+  closeRound(over);
+  discardAndFlip(over, 5);
+  assert.equal(isActive(over), false);
+});
+
+test('a game stays active between rounds', () => {
+  const g = ready({ rounds: 2 });
+  closeRound(g);
+  discardAndFlip(g, 5);
+  assert.equal(g.phase, 'roundOver');
+  assert.equal(isActive(g), true);
+  nextRound(g);
+  assert.equal(isActive(g), true);
 });

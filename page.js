@@ -30,3 +30,25 @@ export function showCard(element, { card, up = true, cleared = false, label, ena
 export function preloadCards() {
   for (const name of ['back', ...makeDeck()]) new Image().src = cardUrl(name);
 }
+
+/** Asks before leaving the page while `isActive()` is true. */
+export function warnBeforeLeaving(isActive) {
+  let confirmed = false;
+  // iPhones ignore beforeunload, so the games link has its own question.
+  $('games').addEventListener('click', (event) => {
+    const opensElsewhere = event.ctrlKey || event.metaKey || event.shiftKey;
+    if (opensElsewhere || !isActive()) return;
+    event.preventDefault();
+    $('leave').showModal();
+  });
+  $('leave').addEventListener('submit', (event) => {
+    if (event.submitter.value !== 'leave') return;
+    confirmed = true;
+    location.assign($('games').href);
+  });
+  addEventListener('beforeunload', (event) => {
+    if (!confirmed && isActive()) event.preventDefault();
+  });
+  // The browser can restore this page as it was left.
+  addEventListener('pageshow', () => { confirmed = false; });
+}

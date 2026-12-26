@@ -2,7 +2,7 @@ import * as golf from './game.js';
 import * as ai from './ai.js';
 import { cardName } from '../../deck.js';
 import { loadHistory, recordGame } from '../../history.js';
-import { $, pause, preloadCards, rng, showCard } from '../../page.js';
+import { $, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const GAME = 'golf';
 const HUMAN = 0;
@@ -176,6 +176,7 @@ $('scores-button').addEventListener('click', showScores);
 $('history-button').addEventListener('click', showHistory);
 $('rules-button').addEventListener('click', () => $('rules').showModal());
 
+warnBeforeLeaving(() => golf.isActive(game));
 preloadCards();
 
 newGame();
