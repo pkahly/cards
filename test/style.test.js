@@ -13,7 +13,7 @@ for (const file of globSync('{*.css,*/style.css}', { cwd: fileURLToPath(new URL(
   });
 }
 
-for (const [game, options] of [['golf', {}], ['solitaire', PHONE], ['freecell', PHONE], ['skyjo', {}], ['blackjack', {}], ['poker', {}]]) {
+for (const [game, options] of [['golf', {}], ['solitaire', PHONE], ['freecell', PHONE], ['skyjo', {}], ['blackjack', {}], ['poker', {}], ['pusoy', {}]]) {
   test(`${game} keeps above a navigation bar that covers the viewport's end`, async (t) => {
     const [browser, site] = await Promise.all([chromium.launch(), serve()]);
     t.after(() => { site.close(); return browser.close(); });

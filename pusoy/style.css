@@ -1,0 +1,50 @@
+body {
+  --gap: 6px;
+  /* Portrait: the rivals above, and the names of your hands above their cards. */
+  --space: calc(var(--page-height) - 312px);
+  --card: min(110px, (var(--page-width) - 24px - 4 * var(--gap)) / 5, var(--space) * .6 / (3 * var(--ratio)));
+  --table-card: min(90px, ((var(--page-width) - 40px) / 3) / 2.36, var(--space) * .4 / (3 * var(--ratio)));
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-evenly;
+  min-height: 0;
+  padding: 0 12px;
+}
+#rivals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rival { text-align: center; }
+.rival :is(h2, p) { font-size: .75rem; line-height: 15px; min-height: 15px; white-space: nowrap; }
+.hands { display: grid; justify-content: center; gap: 3px; margin-top: 2px; }
+.hands .fan { justify-self: center; grid-auto-columns: var(--strip); }
+.hands .card { --card: var(--table-card); }
+.fan.beaten { filter: brightness(.55); }
+
+.lot { display: grid; row-gap: 1px; }
+.lot p { font-size: .75rem; line-height: 16px; text-align: center; }
+.lot.wrong p { color: var(--gold); font-weight: 700; }
+.cards { display: flex; justify-content: center; gap: var(--gap); }
+.cards .card:enabled { cursor: pointer; }
+.card.changed { box-shadow: 0 0 0 3px #7dd3fc; }
+.card[aria-pressed=true] { box-shadow: 0 0 0 3px var(--gold); }
+
+#status { font-size: .9rem; }
+
+/* Wide: the rivals on the left, and the names of your hands beside their cards. */
+@media (min-aspect-ratio: 1/1) {
+  body {
+    --names: 84px;
+    --half: calc((var(--page-width) - 40px) / 2);
+    --space: calc(var(--page-height) - 144px);
+    --card: min(110px, (var(--half) - var(--names) - 5 * var(--gap)) / 5, var(--space) / (3 * var(--ratio)));
+    --table-card: min(90px, (var(--half) - 16px) / 3 / 2.36, (var(--space) - 35px) / (3 * var(--ratio)));
+  }
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; align-content: center; column-gap: 16px; }
+  .lot { grid-template-columns: var(--names) auto; justify-content: center; align-items: center; column-gap: var(--gap); margin-top: 4px; }
+  .lot p { text-align: end; line-height: 14px; }
+  .cards { justify-content: flex-start; min-width: calc(5 * var(--card) + 4 * var(--gap)); }
+  .controls { flex: none; flex-wrap: nowrap; }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 600px) { .rival .match { font-size: .65rem; } }

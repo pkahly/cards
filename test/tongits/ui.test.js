@@ -284,6 +284,6 @@ test('loads only versioned styles and scripts', async (t) => {
   const { page } = await openGame(t);
   const urls = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
   const assets = urls.filter((url) => /\.(css|js)(\?|$)/.test(url));
-  assert.equal(assets.length, 9);
+  assert.equal(assets.length, 10);
   for (const url of assets) assert.match(url, /\?v=\w+$/);
 });

@@ -3,17 +3,13 @@ import {
   arrange, byRank, callDraw, canCallDraw, canLayOff, canMeld, canTongit, challenge, createGame, deal, discard, drawStock, fold, isActive,
   layOff, meld, takeDiscard, takeOptions, tongit,
 } from './game.js';
-import { SUITS, cardName, shuffle } from '../../deck.js';
-import { $, dollars, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
+import { SUITS, cardName } from '../../deck.js';
+import { gameOverText, rivalNames } from '../../rivals.js';
+import { $, dollars, makeCard, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const HUMAN = 0;
 /** The players in turn order, with the ids of their parts of the page. */
 const SEATS = [{ name: 'You', id: 'player' }, { id: 'right' }, { id: 'left' }];
-/** The 20 most common first names in the Philippines, by the national ranks on forebears.io. */
-const RIVAL_NAMES = [
-  'Mary', 'Maria', 'John', 'Jose', 'Mark', 'Michael', 'Joel', 'Romeo', 'Antonio', 'Reynaldo',
-  'Jocelyn', 'Rolando', 'Danilo', 'Joseph', 'Richard', 'Rogelio', 'Teresita', 'Eduardo', 'Roberto', 'Maricel',
-];
 const MAX_HAND = 13;
 const PAUSE_MS = 800;
 
@@ -21,7 +17,7 @@ const byRankThenSuit = (a, b) => byRank(a, b) || SUITS.indexOf(a[1]) - SUITS.ind
 
 /** Starts a game against two rivals with random names. */
 function newGame() {
-  [SEATS[1].name, SEATS[2].name] = shuffle([...RIVAL_NAMES], rng);
+  [SEATS[1].name, SEATS[2].name] = rivalNames(2, rng);
   return createGame({ rng });
 }
 
@@ -74,17 +70,10 @@ function resultText({ type, winner, points, payments, pot }) {
   return `${start} ${win} with ${plural(points[winner], 'point')}${share}.`;
 }
 
-function gameOverText() {
-  const money = game.players.map((player) => player.money);
-  const names = (isIncluded) => SEATS.filter((_, seat) => isIncluded(money[seat])).map(({ name }) => name).join(' and ');
-  const most = Math.max(...money);
-  return `Out of money: ${names((amount) => amount === 0)}. Most money: ${names((amount) => amount === most)}.`;
-}
-
 function promptText() {
   const { phase, result, lastWinner, pot } = game;
   if (hint) return hint;
-  if (phase === 'gameOver') return `${resultText(result)} ${gameOverText()}`;
+  if (phase === 'gameOver') return `${resultText(result)} ${gameOverText(SEATS.map(({ name }) => name), game.players.map(({ money }) => money))}`;
   if (phase === 'deal') {
     if (!result) return 'Each player puts $10 in the side pot.';
     return `${resultText(result)}${lastWinner === HUMAN && pot > 0 ? ` Win again to take the ${dollars(pot)} side pot.` : ''}`;
@@ -114,13 +103,6 @@ function labelText(seat) {
   if (game.hands > 0) parts.push(seat === HUMAN || result ? plural(arrange(hand).points, 'point') : plural(hand.length, 'card'));
   if (result && melds.length === 0 && seat !== result.winner) parts.push('sunog');
   return parts.join(' · ');
-}
-
-function makeCard(card, up, label) {
-  const element = document.createElement('span');
-  element.setAttribute('role', 'img');
-  showCard(element, { card, up, label });
-  return element;
 }
 
 function makeMeld(target, seat) {

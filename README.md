@@ -1,6 +1,6 @@
 # Cards
 
-Golf, Skyjo, poker and Tong-its against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
+Golf, Skyjo, poker, Tong-its and Pusoy against the computer, solitaire, FreeCell and blackjack, for desktop and phone browsers. No build step or runtime dependencies.
 
 Play at <https://pkahly.github.io/cards/>. To install it on a phone, open that page and choose:
 
@@ -29,7 +29,9 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 - `grid.js`: rules shared by the games of swapping cards in a grid, Golf and Skyjo
 - `computer.js`: computer player shared by those games
 - `duel.js`, `duel.css`: page shared by those games
-- `money.css`: styles shared by the games played for money, blackjack, poker and Tong-its
+- `money.css`: styles shared by the games played for money, blackjack, poker, Tong-its and Pusoy
+- `hands.js`: poker hands, shared by poker and Pusoy
+- `rivals.js`: names and texts for the computer's players, shared by Tong-its and Pusoy
 - `history.js`: finished games of each card game, saved in the browser's local storage
 - `golf/`: six-card golf
   - `src/game.js`: rules and game state
@@ -53,6 +55,10 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
   - `src/ai.js`: computer player
   - `src/ui.js`: browser interface
 - `tongits/`: Tong-its, a Philippine rummy game, with play money
+  - `src/game.js`: rules and game state
+  - `src/ai.js`: computer players
+  - `src/ui.js`: browser interface
+- `pusoy/`: Pusoy, or Chinese poker, with play money
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer players
   - `src/ui.js`: browser interface

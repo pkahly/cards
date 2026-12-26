@@ -1,10 +1,10 @@
 import { playTurn } from './ai.js';
-import { call, canFold, canRaise, createGame, deal, drawCards, fold, handName, isActive, pot, raise, raiseAmount, toCall } from './game.js';
+import { call, canFold, canRaise, createGame, deal, drawCards, fold, isActive, pot, raise, raiseAmount, toCall } from './game.js';
+import { HAND_SIZE, handName } from '../../hands.js';
 import { $, dollars, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const HUMAN = 0;
 const COMPUTER = 1;
-const HAND_SIZE = 5;
 const PAUSE_MS = 900;
 
 let game = createGame({ rng });

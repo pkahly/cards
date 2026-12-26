@@ -11,6 +11,7 @@ const GAMES = [
   ['Blackjack', 'blackjack/', '#action'],
   ['Poker', 'poker/', '#action'],
   ['Tong-its', 'tongits/', '#action'],
+  ['Pusoy', 'pusoy/', '#action'],
 ];
 
 let browser;

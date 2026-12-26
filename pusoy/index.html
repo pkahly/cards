@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14532d">
+  <title>Pusoy</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+  <link rel="stylesheet" href="../base.css?v=f597ede755">
+  <link rel="stylesheet" href="../game.css?v=f597ede755">
+  <link rel="stylesheet" href="../money.css?v=f597ede755">
+  <link rel="stylesheet" href="style.css?v=f597ede755">
+  <script type="importmap">
+    { "imports": {
+      "./src/ai.js": "./src/ai.js?v=f597ede755",
+      "./src/game.js": "./src/game.js?v=f597ede755",
+      "../deck.js": "../deck.js?v=f597ede755",
+      "../rivals.js": "../rivals.js?v=f597ede755",
+      "../hands.js": "../hands.js?v=f597ede755",
+      "../page.js": "../page.js?v=f597ede755"
+    } }
+  </script>
+  <script type="module" src="src/ui.js?v=f597ede755"></script>
+</head>
+<body>
+  <header>
+    <a id="games" href="../" aria-label="All games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1>Pusoy</h1>
+    <button id="rules-button" type="button">Rules</button>
+  </header>
+
+  <main>
+    <div id="rivals">
+      <section id="right" class="rival" aria-labelledby="right-name">
+        <h2 id="right-name"></h2>
+        <p class="amount"></p>
+        <p class="match"></p>
+        <div class="hands"></div>
+      </section>
+      <section id="across" class="rival" aria-labelledby="across-name">
+        <h2 id="across-name"></h2>
+        <p class="amount"></p>
+        <p class="match"></p>
+        <div class="hands"></div>
+      </section>
+      <section id="left" class="rival" aria-labelledby="left-name">
+        <h2 id="left-name"></h2>
+        <p class="amount"></p>
+        <p class="match"></p>
+        <div class="hands"></div>
+      </section>
+    </div>
+    <section id="player" aria-labelledby="player-label">
+      <h2 id="player-label"></h2>
+      <div class="lot" role="group" aria-labelledby="front-name"><p id="front-name"></p><div id="front" class="cards"></div></div>
+      <div class="lot" role="group" aria-labelledby="middle-name"><p id="middle-name"></p><div id="middle" class="cards"></div></div>
+      <div class="lot" role="group" aria-labelledby="back-name"><p id="back-name"></p><div id="back" class="cards"></div></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="status" role="status"></p>
+    <div class="controls">
+      <button id="action" type="button"></button>
+    </div>
+    <div id="playing" class="controls" hidden>
+      <button id="declare" type="button">Declare</button>
+      <button id="show" type="button">Show hands</button>
+    </div>
+  </footer>
+
+  <dialog id="leave" aria-labelledby="leave-title" aria-describedby="leave-text">
+    <h2 id="leave-title">Leave this game?</h2>
+    <p id="leave-text">Your progress will be lost.</p>
+    <form method="dialog">
+      <button>Keep playing</button>
+      <button value="leave">Leave</button>
+    </form>
+  </dialog>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Rules</h2>
+    <p>Split your 13 cards into three poker hands: three cards in front, five in the middle and five at the back. No hand may beat the one behind it. Tap two cards to swap them.</p>
+    <ul>
+      <li>Every player's hands are compared with each rival's: front with front, middle with middle, and back with back. Each hand you win earns a unit of $5, and each you lose costs one. Equal hands earn nothing.</li>
+      <li>From best to worst: straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. The front has no straights or flushes. A, 2, 3, 4, 5 is the lowest straight.</li>
+    </ul>
+    <p>A <em>natural</em> is all 13 cards together. Declare one to beat every ordinary hand, and any lower natural. From best to worst:</p>
+    <ul>
+      <li><strong>Dragon:</strong> one card of each rank, 13 units.</li>
+      <li><strong>Three flushes:</strong> of five, five and three cards, 3 units.</li>
+      <li><strong>Three straights:</strong> of five, five and three cards, 3 units.</li>
+      <li><strong>Six pairs:</strong> with any other card, 3 units.</li>
+    </ul>
+    <p>Everyone starts with $100. When the hands are shown, those you beat are dimmed. The game ends when a player has no money.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>

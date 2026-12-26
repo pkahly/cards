@@ -37,6 +37,14 @@ export function showCard(element, {
   if (element instanceof HTMLButtonElement) element.disabled = !enabled;
 }
 
+/** Makes an element that shows a card, or its back. */
+export function makeCard(card, up, label) {
+  const element = document.createElement('span');
+  element.setAttribute('role', 'img');
+  showCard(element, { card, up, label });
+  return element;
+}
+
 export function preloadCards() {
   for (const name of ['back', ...makeDeck()]) new Image().src = cardUrl(name);
 }

@@ -1,5 +1,6 @@
 import { makeDeck } from '../../deck.js';
-import { call, canFold, canRaise, classify, compareHands, drawCards, fold, pot, raise, rankValue, toCall } from './game.js';
+import { classify, compareHands, rankValue } from '../../hands.js';
+import { call, canFold, canRaise, drawCards, fold, pot, raise, toCall } from './game.js';
 
 const SAMPLES = 200;
 /** How many hands to try when looking for one that draws as the rival did. */

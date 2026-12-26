@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background fills the square and the art stays in the central 80% circle, so launchers can crop to any shape. -->
+  <defs><radialGradient id="felt"><stop stop-color="#1f7a45"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <!-- Hands of three, five and five cards. -->
+  <g fill="#fff" stroke="#14532d" stroke-width="6">
+    <g id="three">
+      <rect x="180" y="92" width="72" height="101" rx="8"/>
+      <rect x="220" y="92" width="72" height="101" rx="8"/>
+      <rect x="260" y="92" width="72" height="101" rx="8"/>
+    </g>
+    <g id="five">
+      <rect x="140" y="205" width="72" height="101" rx="8"/>
+      <rect x="180" y="205" width="72" height="101" rx="8"/>
+      <rect x="220" y="205" width="72" height="101" rx="8"/>
+      <rect x="260" y="205" width="72" height="101" rx="8"/>
+      <rect x="300" y="205" width="72" height="101" rx="8"/>
+    </g>
+    <use href="#five" y="113"/>
+  </g>
+  <!-- A pip on the last card of each hand. -->
+  <g fill="#b91c1c">
+    <path id="pip" d="M296 118L314 142L296 167L278 142Z"/>
+    <use href="#pip" x="40" y="113"/>
+    <use href="#pip" x="40" y="226"/>
+  </g>
+</svg>

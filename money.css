@@ -8,5 +8,19 @@ footer { flex-direction: column; gap: 8px; min-height: 104px; }
 .controls button { min-height: 44px; }
 button:not(.card):disabled { opacity: .5; cursor: default; }
 
+/* Overlapping cards, which move closer together when there is little room. Each game sets --table-card, their width. */
+.fan {
+  --strip: calc(var(--table-card) * .34);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--strip));
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-right: var(--table-card);
+}
+/* The last card, in full view. */
+.fan > :last-child { position: absolute; top: 0; right: 0; }
+
 /* Wide: the status beside the buttons. */
 @media (min-aspect-ratio: 1/1) { footer { flex-direction: row; gap: 16px; min-height: 60px; } }
