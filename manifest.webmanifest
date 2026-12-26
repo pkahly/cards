@@ -1,7 +1,7 @@
 {
   "name": "Cards",
   "short_name": "Cards",
-  "description": "Golf, Skyjo, poker, Tong-its and Pusoy against the computer, solitaire, FreeCell and blackjack.",
+  "description": "Golf, Skyjo, poker, Tong-its, Pusoy and Pusoy Dos against the computer, solitaire, FreeCell and blackjack.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

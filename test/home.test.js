@@ -12,6 +12,7 @@ const GAMES = [
   ['Poker', 'poker/', '#action'],
   ['Tong-its', 'tongits/', '#action'],
   ['Pusoy', 'pusoy/', '#action'],
+  ['Pusoy Dos', 'pusoy-dos/', '#action'],
 ];
 
 let browser;
@@ -36,7 +37,7 @@ async function openHome(t, [width, height]) {
 
 for (const [name, path, cards] of GAMES) test(`choosing ${name} opens the game, and its games link returns`, async (t) => {
   const { page, problems } = await openHome(t, [390, 844]);
-  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name, exact: true }).click();
   await page.waitForURL(`${site.url}${path}`);
   assert.equal(await page.locator(cards).first().isVisible(), true);
   await page.getByRole('link', { name: 'All games' }).click();
@@ -54,7 +55,7 @@ for (const viewport of [[320, 568], [568, 320], [844, 390], [932, 430], [768, 10
   test(`the game choices fit at ${viewport.join('x')}`, async (t) => {
     const { page } = await openHome(t, viewport);
     for (const [name] of GAMES) {
-      const box = await page.getByRole('link', { name }).boundingBox();
+      const box = await page.getByRole('link', { name, exact: true }).boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= viewport[0]);
       assert.ok(box.y >= 0 && box.y + box.height <= viewport[1]);
       assert.ok(box.height >= 44, 'large enough to tap');

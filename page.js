@@ -8,6 +8,12 @@ export const $ = (id) => document.getElementById(id);
 
 export const dollars = (amount) => `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
 
+export const plural = (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`;
+
+/** A player's money, with what they won or lost, if given. */
+export const moneyText = (money, change) => (change === undefined
+  ? dollars(money) : `${dollars(money)} (${change < 0 ? '−' : '+'}${dollars(Math.abs(change))})`);
+
 /** Random source, fixed by the `seed` URL option. */
 export const rng = params.has('seed') ? seededRng(Number(params.get('seed'))) : Math.random;
 

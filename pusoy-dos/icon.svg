@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The background fills the square and the art stays in the central 80% circle, so launchers can crop to any shape. -->
+  <defs><radialGradient id="felt"><stop stop-color="#1f7a45"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <!-- A pair of twos, the diamond on top. -->
+  <g fill="#fff" stroke="#14532d" stroke-width="6">
+    <rect x="150" y="126" width="170" height="238" rx="16" transform="rotate(-14 235 245)"/>
+    <rect x="200" y="140" width="170" height="238" rx="16" transform="rotate(8 285 259)"/>
+  </g>
+  <g transform="rotate(8 285 259)">
+    <path d="M247 212a38 38 0 1 1 67 24L250 300H324" fill="none" stroke="#b91c1c" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M285 312L305 338L285 364L265 338Z" fill="#b91c1c"/>
+  </g>
+</svg>

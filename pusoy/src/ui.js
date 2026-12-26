@@ -4,7 +4,7 @@ import {
 } from './game.js';
 import { compareHands, handName } from '../../hands.js';
 import { gameOverText, rivalNames } from '../../rivals.js';
-import { $, dollars, makeCard, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
+import { $, dollars, makeCard, moneyText, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const HUMAN = 0;
 /** The players, with the ids of the rivals' parts of the page. */
@@ -53,12 +53,7 @@ const buttons = Object.fromEntries(LOTS.map((lot) => [lot, Array.from({ length: 
 /** Returns the lot in front of a weaker one, if any. */
 const wrongLot = () => LOTS.slice(0, -1).find((lot, i) => compareHands(hands[lot], hands[LOTS[i + 1]]) > 0);
 
-const changeText = (amount) => `(${amount < 0 ? '−' : '+'}${dollars(Math.abs(amount))})`;
-
-function moneyText(seat) {
-  const money = dollars(game.players[seat].money);
-  return game.result ? `${money} ${changeText(game.result.payments[seat])}` : money;
-}
+const moneyOf = (seat) => moneyText(game.players[seat].money, game.result?.payments[seat]);
 
 function resultText() {
   const won = game.result.payments[HUMAN];
@@ -90,7 +85,7 @@ function renderRival({ id, name }, seat) {
   const shown = Boolean(game.result);
   const lots = shown && !player.natural && !rival.natural ? compareLots(player.hands, rival.hands) : null;
   $(`${id}-name`).textContent = name;
-  $(id).querySelector('.amount').textContent = moneyText(seat);
+  $(id).querySelector('.amount').textContent = moneyOf(seat);
   $(id).querySelector('.match').textContent = matchText(player, rival, lots);
   $(id).querySelector('.hands').replaceChildren(...LOTS.map((lot) => {
     const fan = document.createElement('div');
@@ -109,7 +104,7 @@ function renderRival({ id, name }, seat) {
 function renderPlayer() {
   const player = game.players[HUMAN];
   const wrong = isArranging() && wrongLot();
-  $('player-label').textContent = `You: ${moneyText(HUMAN)}${player.natural ? ` · ${player.natural.name}` : ''}`;
+  $('player-label').textContent = `You: ${moneyOf(HUMAN)}${player.natural ? ` · ${player.natural.name}` : ''}`;
   for (const lot of LOTS) {
     $(`${lot}-name`).textContent = `${capitalize(lot)}${hands ? `: ${handName(hands[lot])}` : ''}`;
     $(lot).parentElement.classList.toggle('wrong', lot === wrong);

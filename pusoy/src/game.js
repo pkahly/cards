@@ -1,10 +1,9 @@
 import { SUITS, makeDeck, shuffle } from '../../deck.js';
 import { HAND_SIZE, ORDER, compareHands, compareValues, rankValue } from '../../hands.js';
+import { settle } from '../../payments.js';
 
 const PLAYERS = 4;
 const START_MONEY = 100;
-/** What each unit is worth, in dollars. */
-export const UNIT = 5;
 
 /** The hands each player makes, from the weakest to the strongest. */
 export const LOTS = ['front', 'middle', 'back'];
@@ -137,20 +136,6 @@ export function declare(game, seat) {
   const natural = findNatural(cards);
   assertLegal(game.phase === 'arrange' && !previous && natural, 'declare a natural');
   finish(game, seat, { natural, hands: natural.hands });
-}
-
-/**
- * Turns the units each player won into dollars. Nobody pays more than their money, and the winners
- * share what is paid in proportion, in whole dollars, with the biggest winner taking the remainder.
- */
-export function settle(units, money) {
-  const payments = units.map((won, seat) => (won < 0 ? -Math.min(-won * UNIT, money[seat]) : 0));
-  const paid = -sum(payments);
-  const won = sum(units.filter((count) => count > 0));
-  if (won === 0) return payments;
-  units.forEach((count, seat) => { if (count > 0) payments[seat] = Math.floor(paid * count / won); });
-  payments[units.indexOf(Math.max(...units))] -= sum(payments);
-  return payments;
 }
 
 function showDown(game) {

@@ -22,5 +22,10 @@ button:not(.card):disabled { opacity: .5; cursor: default; }
 /* The last card, in full view. */
 .fan > :last-child { position: absolute; top: 0; right: 0; }
 
+/* Three rivals side by side. */
+#rivals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rival { text-align: center; }
+.rival :is(h2, p) { font-size: .75rem; line-height: 15px; min-height: 15px; white-space: nowrap; }
+
 /* Wide: the status beside the buttons. */
 @media (min-aspect-ratio: 1/1) { footer { flex-direction: row; gap: 16px; min-height: 60px; } }

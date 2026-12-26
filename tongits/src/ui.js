@@ -5,7 +5,7 @@ import {
 } from './game.js';
 import { SUITS, cardName } from '../../deck.js';
 import { gameOverText, rivalNames } from '../../rivals.js';
-import { $, dollars, makeCard, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
+import { $, dollars, makeCard, moneyText, pause, plural, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const HUMAN = 0;
 /** The players in turn order, with the ids of their parts of the page. */
@@ -42,7 +42,6 @@ const handCards = Array.from({ length: MAX_HAND }, (_, index) => {
   return element;
 });
 
-const plural = (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`;
 const the = (card) => `the ${cardName(card)}`;
 /** Joins a player's name to a verb, given as said of a rival. */
 const says = (seat, verb) => `${SEATS[seat].name} ${seat === HUMAN ? verb.replace(/^(\w+?)s\b/, '$1') : verb}`;
@@ -95,11 +94,8 @@ function statusText() {
 function labelText(seat) {
   const { money, hand, melds } = game.players[seat];
   const { result } = game;
-  const parts = [`${SEATS[seat].name}: ${dollars(money)}`];
-  if (result) {
-    const change = result.payments[seat] + (seat === result.winner ? result.pot : 0);
-    parts[0] += ` (${change < 0 ? '−' : '+'}${dollars(Math.abs(change))})`;
-  }
+  const change = result ? result.payments[seat] + (seat === result.winner ? result.pot : 0) : undefined;
+  const parts = [`${SEATS[seat].name}: ${moneyText(money, change)}`];
   if (game.hands > 0) parts.push(seat === HUMAN || result ? plural(arrange(hand).points, 'point') : plural(hand.length, 'card'));
   if (result && melds.length === 0 && seat !== result.winner) parts.push('sunog');
   return parts.join(' · ');

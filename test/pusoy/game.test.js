@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LOTS, compareLots, compareNaturals, createGame, deal, declare, findNatural, isActive, isInOrder, setHands, settle, sortHand,
+  LOTS, compareLots, compareNaturals, createGame, deal, declare, findNatural, isActive, isInOrder, setHands, sortHand,
 } from '../../pusoy/src/game.js';
 import { makeDeck, seededRng } from '../../deck.js';
 
@@ -96,21 +96,6 @@ test('a player pays no more than they have, and the game ends when one has nothi
   assert.equal(game.phase, 'gameOver');
   assert.equal(isActive(game), false);
   assert.throws(() => deal(game));
-});
-
-test('settling never creates or loses money', () => {
-  const rng = seededRng(5);
-  for (let i = 0; i < 500; i++) {
-    const units = Array.from({ length: 3 }, () => Math.floor(rng() * 20) - 10);
-    units.push(-units.reduce((a, b) => a + b, 0));
-    const amounts = units.map(() => 1 + Math.floor(rng() * 60));
-    const payments = settle(units, amounts);
-    assert.equal(payments.reduce((a, b) => a + b, 0), 0);
-    payments.forEach((payment, seat) => {
-      assert.ok(Number.isInteger(payment) && amounts[seat] + payment >= 0);
-      assert.ok(units[seat] >= 0 ? payment >= 0 : payment <= 0);
-    });
-  }
 });
 
 const DRAGON = 'AS 2H 3D 4C 5S 6H 7D 8C 9S TH JD QC KS';
