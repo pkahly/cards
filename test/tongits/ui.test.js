@@ -15,6 +15,7 @@ const click = async (page, selector) => {
 };
 const isOver = (page) => page.isVisible('#action');
 const hand = (page) => labels(page, '#player');
+const rivalNames = (page) => Promise.all(['right', 'left'].map(async (id) => (await page.innerText(`#${id}-label`)).split(':')[0]));
 
 /** Deals the first seed where `isWanted(page)` holds when the player can first act. */
 async function dealWhere(t, isWanted) {
@@ -80,9 +81,21 @@ test('dealing fills the side pot and hides the rivals\' cards', async (t) => {
   for (const rival of ['right', 'left']) {
     const cards = await labels(page, `#${rival}-hand`);
     assert.ok(cards.length > 0 && cards.every((label) => label === 'face down'));
-    assert.match(await page.innerText(`#${rival}-label`), /^(Maria|Jose): \$90 · \d+ cards$/);
+    assert.match(await page.innerText(`#${rival}-label`), /^[A-Z][a-z]+: \$90 · \d+ cards$/);
   }
   assert.deepEqual(errors, []);
+});
+
+test('rivals have two different names, which vary between games', async (t) => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 10; seed++) {
+    const { page } = await openGame(t, { seed });
+    const names = await rivalNames(page);
+    assert.notEqual(names[0], names[1]);
+    names.forEach((name) => seen.add(name));
+    await page.close();
+  }
+  assert.ok(seen.size > 5, `saw only ${[...seen]}`);
 });
 
 test('a turn is a draw, then a discard', async (t) => {
@@ -190,7 +203,7 @@ test('the end of a hand shows every card and pays the winner', async (t) => {
   await playOut(page);
   assert.match(await page.innerText('#status'), /wins?\b|nobody had opened/);
   assert.equal((await labels(page, '.row')).includes('face down'), false);
-  assert.match(await page.innerText('#right-label'), /^Maria: \$\d+ \([+−]\$\d+\)/);
+  assert.match(await page.innerText('#right-label'), /^[A-Z][a-z]+: \$\d+ \([+−]\$\d+\)/);
   assert.equal(await page.innerText('#action'), 'Next hand');
   await click(page, '#action');
   assert.ok((await labels(page, '#right-hand')).every((label) => label === 'face down'));
@@ -199,16 +212,19 @@ test('the end of a hand shows every card and pays the winner', async (t) => {
 
 test('the game ends when a player is out of money, and a new one starts at $100', { timeout: 60000 }, async (t) => {
   const { page, errors } = await openGame(t);
+  const names = await rivalNames(page);
   while (await page.innerText('#action') !== 'New game') {
     await click(page, '#action');
     await playOut(page);
   }
+  assert.deepEqual(await rivalNames(page), names, 'rivals stay for the whole game');
   assert.match(await page.innerText('#status'), /Out of money: /);
   const money = await Promise.all(['player', 'right', 'left'].map(async (id) => Number((await page.innerText(`#${id}-label`)).match(/\$(\d+)/)[1])));
   assert.ok(money.includes(0));
   await click(page, '#action');
   assert.equal(await page.innerText('#player-label'), 'You: $100');
   assert.equal(await page.innerText('#action'), 'Deal');
+  assert.notDeepEqual(await rivalNames(page), names);
   assert.deepEqual(errors, []);
 });
 
@@ -223,8 +239,8 @@ for (const viewport of VIEWPORTS) {
     // The longest texts and widest rows.
     await page.evaluate(() => {
       const $ = (id) => document.getElementById(id);
-      $('right-label').textContent = 'Maria: $125 (−$45) · 104 points · sunog';
-      $('left-label').textContent = 'Jose: $125 (−$45) · 104 points · sunog';
+      $('right-label').textContent = 'Reynaldo: $125 (−$45) · 104 points · sunog';
+      $('left-label').textContent = 'Teresita: $125 (−$45) · 104 points · sunog';
       $('status').textContent = 'You called Draw. You win with 14 points. Win the next hand to take the $120 side pot.';
       const card = '<span class="card filled"></span>';
       const melds = [3, 4, 5, 4].map((n) => `<button class="meld fan">${card.repeat(n)}</button>`).join('');
@@ -239,13 +255,13 @@ for (const viewport of VIEWPORTS) {
     });
     await check();
     await page.evaluate(() => {
-      document.getElementById('status').textContent = 'Jose discards the queen of diamonds. Draw, or select cards to make a bahay with it, then tap it.';
+      document.getElementById('status').textContent = 'Teresita discards the queen of diamonds. Draw, or select cards to make a bahay with it, then tap it.';
       for (const id of ['meld', 'discard', 'tongit']) document.getElementById(id).hidden = true;
       document.getElementById('call-draw').hidden = false;
     });
     await check();
     await page.evaluate(() => {
-      document.getElementById('status').textContent = 'The stock ran out. Maria wins $105 with 14 points, with the $120 side pot. Out of money: You and Jose. Most money: Maria.';
+      document.getElementById('status').textContent = 'The stock ran out. Reynaldo wins $105 with 14 points, with the $120 side pot. Out of money: You and Teresita. Most money: Reynaldo.';
       document.getElementById('playing').hidden = true;
       document.getElementById('action').hidden = false;
       document.getElementById('action').textContent = 'New game';

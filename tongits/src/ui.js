@@ -3,18 +3,29 @@ import {
   arrange, byRank, callDraw, canCallDraw, canLayOff, canMeld, canTongit, challenge, createGame, deal, discard, drawStock, fold, isActive,
   layOff, meld, takeDiscard, takeOptions, tongit,
 } from './game.js';
-import { SUITS, cardName } from '../../deck.js';
+import { SUITS, cardName, shuffle } from '../../deck.js';
 import { $, dollars, pause, preloadCards, rng, showCard, warnBeforeLeaving } from '../../page.js';
 
 const HUMAN = 0;
 /** The players in turn order, with the ids of their parts of the page. */
-const SEATS = [{ name: 'You', id: 'player' }, { name: 'Maria', id: 'right' }, { name: 'Jose', id: 'left' }];
+const SEATS = [{ name: 'You', id: 'player' }, { id: 'right' }, { id: 'left' }];
+/** The 20 most common first names in the Philippines, by the national ranks on forebears.io. */
+const RIVAL_NAMES = [
+  'Mary', 'Maria', 'John', 'Jose', 'Mark', 'Michael', 'Joel', 'Romeo', 'Antonio', 'Reynaldo',
+  'Jocelyn', 'Rolando', 'Danilo', 'Joseph', 'Richard', 'Rogelio', 'Teresita', 'Eduardo', 'Roberto', 'Maricel',
+];
 const MAX_HAND = 13;
 const PAUSE_MS = 800;
 
 const bySuit = (a, b) => SUITS.indexOf(a[1]) - SUITS.indexOf(b[1]) || byRank(a, b);
 
-let game = createGame({ rng });
+/** Starts a game against two rivals with random names. */
+function newGame() {
+  [SEATS[1].name, SEATS[2].name] = shuffle([...RIVAL_NAMES], rng);
+  return createGame({ rng });
+}
+
+let game = newGame();
 let order = byRank;
 /** The card just drawn from the stock. */
 let drawn = null;
@@ -212,7 +223,7 @@ onClick('tongit', () => tongit(game));
 onClick('fold', () => fold(game));
 onClick('challenge', () => challenge(game));
 onClick('action', () => {
-  if (game.phase === 'gameOver') game = createGame({ rng });
+  if (game.phase === 'gameOver') game = newGame();
   else deal(game);
 });
 $('sort').addEventListener('click', () => {
