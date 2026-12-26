@@ -1,7 +1,7 @@
-:root {
+body {
   /* The space inside the safe areas. */
-  --width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
-  --height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  --width: calc(var(--page-width) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  --height: calc(var(--page-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   --gap: 4px;
   --card-height: calc(var(--card) * var(--ratio));
   /* Portrait: seven columns across, below the other piles. */
@@ -65,7 +65,7 @@ footer { min-height: 52px; }
 
 /* Wide: the columns between the draw pile and the foundations. */
 @media (min-aspect-ratio: 1/1), (orientation: portrait) and (hover: none) and (pointer: coarse) {
-  :root { --gap: 6px; --card: min(130px, (var(--width) - 88px) / 10.8, var(--height) * .26 / var(--ratio)); }
+  body { --gap: 6px; --card: min(130px, (var(--width) - 88px) / 10.8, var(--height) * .26 / var(--ratio)); }
   main { grid-template: "draw tableau foundations" minmax(0, 1fr) / auto auto auto; gap: 12px 16px; }
   #draw { flex-direction: column; }
   #foundations { grid-template-columns: repeat(2, var(--card)); align-content: start; }
@@ -74,18 +74,18 @@ footer { min-height: 52px; }
 
 /* A touch screen held upright: turn the page a quarter clockwise, so it always plays in landscape. */
 @media (orientation: portrait) and (hover: none) and (pointer: coarse) {
-  :root {
-    --width: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    --height: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+  body {
+    --width: calc(var(--page-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    --height: calc(var(--page-width) - env(safe-area-inset-left) - env(safe-area-inset-right));
   }
   body {
     position: fixed;
     inset: 0 auto auto 0;
-    width: 100dvh;
-    height: 100vw;
+    width: var(--page-height);
+    height: var(--page-width);
     min-height: 0;
     padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top);
-    transform: translateX(100vw) rotate(90deg);
+    transform: translateX(var(--page-width)) rotate(90deg);
     transform-origin: 0 0;
   }
   /* An open dialog is outside the body's transform. */
@@ -93,7 +93,7 @@ footer { min-height: 52px; }
     inset: 50% auto auto 50%;
     width: min(420px, var(--width) - 24px);
     max-width: none;
-    max-height: calc(100vw - 24px);
+    max-height: calc(var(--page-width) - 24px);
     margin: 0;
     translate: -50% -50%;
     rotate: 90deg;

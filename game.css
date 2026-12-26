@@ -1,7 +1,16 @@
 /* Shared by every game's page. Each game sets --card, the card width. */
 :root { --gap: 8px; --ratio: 1.4; }
 
-body { height: 100dvh; overflow: hidden; }
+/* Registered so that lengths are fixed where they are set, not where they are used. */
+@property --page-width { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --page-height { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --card { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+/* The page measures the root element, because dynamic viewport units can include Android's navigation bar. */
+html { container-type: size; }
+body { --page-width: 100cqw; --page-height: 100cqh; }
+
+body { height: 100%; overflow: hidden; }
 header { display: flex; align-items: center; gap: var(--gap); padding: 6px 12px; }
 h2 { font-size: .9rem; line-height: 20px; text-align: center; }
 #games { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 -6px 0 -10px; }
@@ -41,8 +50,8 @@ footer {
 button#action { flex-shrink: 0; min-height: 44px; border: 0; background: var(--gold); color: #1c1917; font-weight: 600; }
 
 dialog {
-  width: min(420px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
+  width: min(420px, calc(var(--page-width) - 24px));
+  max-height: calc(var(--page-height) - 24px);
   margin: auto;
   padding: 16px;
   border: 0;
