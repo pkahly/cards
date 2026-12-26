@@ -1,6 +1,8 @@
 import * as golf from './game.js';
 import * as ai from './ai.js';
+import { loadHistory, recordGame } from '../../history.js';
 
+const GAME = 'golf';
 const HUMAN = 0;
 const COMPUTER = 1;
 const RANK_NAMES = { A: 'ace', T: '10', J: 'jack', Q: 'queen', K: 'king' };
@@ -115,11 +117,13 @@ async function computerTurn() {
       ? `Computer cleared a column with the ${cardName(card)}.`
       : `Computer kept the ${cardName(card)} from the ${PILE_NAMES[from]}.`;
   advance();
+  if (game.phase === 'draw' && game.closer === COMPUTER) $('last-turn').showModal();
 }
 
-/** Renders, then plays for the computer if it is next. */
+/** Renders, then records a finished game or plays for the computer if it is next. */
 function advance() {
   render();
+  if (game.phase === 'gameOver') recordGame(GAME, game.totals);
   if (game.phase === 'draw' && game.turn === COMPUTER) computerTurn();
 }
 
@@ -140,19 +144,35 @@ function clickCard(index) {
   advance();
 }
 
+function row(...cells) {
+  const tr = document.createElement('tr');
+  tr.append(...cells.map((text) => {
+    const td = document.createElement('td');
+    td.textContent = text;
+    return td;
+  }));
+  return tr;
+}
+
 function showScores() {
-  const row = (label, scores) => {
-    const tr = document.createElement('tr');
-    tr.append(...[label, ...scores].map((text) => {
-      const td = document.createElement('td');
-      td.textContent = text;
-      return td;
-    }));
-    return tr;
-  };
-  $('scores').querySelector('tbody').replaceChildren(...game.history.map((s, i) => row(i + 1, s)));
-  $('scores').querySelector('tfoot').replaceChildren(row('Total', game.totals));
+  $('scores').querySelector('tbody').replaceChildren(...game.history.map((s, i) => row(i + 1, ...s)));
+  $('scores').querySelector('tfoot').replaceChildren(row('Total', ...game.totals));
   $('scores').showModal();
+}
+
+function showHistory() {
+  const counts = { Won: 0, Lost: 0, Tied: 0 };
+  const rows = loadHistory(GAME).map(({ date, scores: [you, computer] }) => {
+    const result = you === computer ? 'Tied' : you < computer ? 'Won' : 'Lost';
+    counts[result]++;
+    return row(new Date(date).toLocaleDateString(undefined, { dateStyle: 'short' }), you, computer, result);
+  });
+  $('history-summary').textContent = rows.length === 0
+    ? 'No finished games yet.'
+    : `${rows.length} ${rows.length === 1 ? 'game' : 'games'}: ${counts.Won} won, ${counts.Lost} lost, ${counts.Tied} tied`;
+  $('history').querySelector('.scroll').hidden = rows.length === 0;
+  $('history').querySelector('tbody').replaceChildren(...rows.reverse());
+  $('history').showModal();
 }
 
 $('stock').addEventListener('click', () => {
@@ -176,6 +196,7 @@ $('action').addEventListener('click', () => {
   }
 });
 $('scores-button').addEventListener('click', showScores);
+$('history-button').addEventListener('click', showHistory);
 $('rules-button').addEventListener('click', () => $('rules').showModal());
 
 for (const name of ['back', ...golf.makeDeck()]) new Image().src = cardUrl(name);

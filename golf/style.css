@@ -129,6 +129,10 @@ dialog h2 { margin-bottom: 8px; font-size: 1.1rem; }
 dialog ul { margin: 8px 0; padding-left: 20px; }
 dialog form { margin-top: 12px; text-align: center; }
 dialog button:not(.card) { min-height: 44px; background: #14532d; color: #fff; }
+#history .scroll { max-height: calc(100dvh - 180px); margin-top: 8px; overflow-y: auto; }
+#history table { font-size: .9rem; }
+#history thead { position: sticky; top: 0; background: #fff; }
+#last-turn { text-align: center; }
 table { width: 100%; border-collapse: collapse; text-align: center; }
 th, td { padding: 3px; border-bottom: 1px solid #ddd; }
 

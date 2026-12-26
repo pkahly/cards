@@ -14,7 +14,7 @@ npm test    # engine, computer-player and browser tests
 
 The tests need Node 22 or later and Playwright. Set it up once with `npm install && npx playwright install chromium`.
 
-After changing any CSS file or a game's `src/`, run `npm run stamp`. It updates the version in the asset URLs so browsers never mix cached files from different releases.
+After changing any CSS file, `history.js` or a game's `src/`, run `npm run stamp`. It updates the version in the asset URLs so browsers never mix cached files from different releases.
 
 After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG sizes.
 
@@ -22,6 +22,7 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 
 - `index.html`, `home.css`: landing page, where you choose a game
 - `base.css`, `assets/`: styles, card art and app icons shared by every page
+- `history.js`: finished games of each card game, saved in the browser's local storage
 - `golf/`: six-card golf
   - `src/game.js`: rules and game state
   - `src/ai.js`: computer player

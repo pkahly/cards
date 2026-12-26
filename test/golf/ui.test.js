@@ -17,13 +17,13 @@ after(async () => {
 });
 
 /** Opens a seeded game. */
-async function openGame(t, [width, height]) {
+async function openGame(t, [width, height], delay = 700) {
   const page = await browser.newPage({ viewport: { width, height } });
   const errors = [];
   t.after(() => page.close());
   page.setDefaultTimeout(5000);
   page.on('pageerror', (error) => errors.push(error));
-  await page.goto(`${site.url}golf/?seed=5&delay=700`);
+  await page.goto(`${site.url}golf/?seed=5&delay=${delay}`);
   return { page, errors };
 }
 
@@ -72,7 +72,7 @@ describe('held card', { concurrency: 4 }, () => {
     const { page } = await openGame(t, VIEWPORTS[0]);
     const urls = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
     const assets = urls.filter((url) => /\.(css|js)(\?|$)/.test(url));
-    assert.equal(assets.length, 5);
+    assert.equal(assets.length, 6);
     for (const url of assets) assert.match(url, /\?v=\w+$/);
   });
 
@@ -123,4 +123,102 @@ describe('held card', { concurrency: 4 }, () => {
     assert.equal(await page.isVisible('#drawn'), false);
     assert.equal(await page.isEnabled('#stock'), false);
   });
+});
+
+/** Replaces the player's first card each turn, so the computer always finishes first, until `done` is visible. */
+async function playUntil(page, done) {
+  const next = page.locator(`${done}, #last-turn button, #action, #stock:enabled`).filter({ visible: true });
+  let alerts = 0;
+  for (let step = 0; step < 500; step++) {
+    await next.first().waitFor();
+    if (await page.isVisible(done)) return alerts;
+    if (await page.isVisible('#last-turn')) {
+      alerts++;
+      await page.click('#last-turn button');
+    } else if (await page.isVisible('#action')) {
+      await page.click('#action');
+    } else {
+      await page.click('#stock');
+      await page.click('#player button:nth-child(1)');
+    }
+  }
+  throw new Error(`${done} did not appear`);
+}
+
+describe('last turn alert', () => {
+  test('appears when the computer turns over its last card, then the player takes one turn', async (t) => {
+    const { page } = await openGame(t, VIEWPORTS[0], 0);
+    await playUntil(page, '#last-turn');
+    assert.match(await page.innerText('#last-turn'), /last turn/i);
+    assert.equal(await page.locator('#opponent .down').count(), 0);
+    await page.click('#last-turn button');
+    assert.equal(await page.isVisible('#last-turn'), false);
+    await page.click('#stock');
+    await page.click('#player button:nth-child(1)');
+    assert.equal(await page.innerText('#action'), 'Next round');
+  });
+
+  test('does not appear when the player finishes first', async (t) => {
+    const { page } = await openGame(t, VIEWPORTS[0], 0);
+    await page.evaluate(() => {
+      new MutationObserver(() => { window.alerted = true; })
+        .observe(document.getElementById('last-turn'), { attributes: true });
+    });
+    for (const card of [4, 5, 6]) {
+      await page.click('#stock:enabled');
+      await page.click(`#player button:nth-child(${card})`);
+    }
+    await page.waitForSelector('#action');
+    assert.equal(await page.evaluate(() => window.alerted), undefined);
+  });
+});
+
+describe('score history', () => {
+  const openHistory = async (page) => {
+    await page.click('#scores-button');
+    await page.click('#history-button');
+  };
+
+  test('starts empty', async (t) => {
+    const { page } = await openGame(t, VIEWPORTS[0]);
+    await openHistory(page);
+    assert.match(await page.innerText('#history-summary'), /No finished games/);
+    assert.equal(await page.isVisible('#history table'), false);
+  });
+
+  test('records a finished game once and keeps it after a reload', async (t) => {
+    const { page, errors } = await openGame(t, VIEWPORTS[0], 0);
+    const alerts = await playUntil(page, '#action:text-is("New game")');
+    assert.equal(alerts, 9);
+    const totals = [await page.innerText('#player-total'), await page.innerText('#opponent-total')];
+    await page.reload();
+    await openHistory(page);
+    const rows = page.locator('#history tbody tr');
+    assert.equal(await rows.count(), 1);
+    assert.deepEqual((await rows.locator('td').allInnerTexts()).slice(1, 3), totals);
+    assert.deepEqual(errors, []);
+  });
+
+  for (const viewport of [[320, 568], [568, 320]]) {
+    test(`summarizes games, newest first, and fits at ${viewport.join('x')}`, async (t) => {
+      const { page } = await openGame(t, viewport);
+      await page.evaluate(async () => {
+        const { recordGame } = await import(new URL('../history.js', location.href));
+        for (let i = 0; i < 40; i++) recordGame('golf', [50, 40]);
+        recordGame('golf', [30, 30]);
+        recordGame('golf', [20, 35]);
+      });
+      await openHistory(page);
+      assert.equal(await page.innerText('#history-summary'), '42 games: 1 won, 40 lost, 1 tied');
+      const rows = page.locator('#history tbody tr');
+      assert.equal(await rows.count(), 42);
+      const cells = async (i) => (await rows.nth(i).locator('td').allInnerTexts()).slice(1);
+      assert.deepEqual(await cells(0), ['20', '35', 'Won']);
+      assert.deepEqual(await cells(1), ['30', '30', 'Tied']);
+      assert.deepEqual(await cells(2), ['50', '40', 'Lost']);
+      assert.ok(await page.locator('#history .scroll').evaluate((e) => e.scrollWidth <= e.clientWidth), 'no clipped columns');
+      const close = await page.locator('#history form button').boundingBox();
+      assert.ok(close.y >= 0 && close.y + close.height <= viewport[1], 'close button on screen');
+    });
+  }
 });

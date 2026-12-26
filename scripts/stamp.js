@@ -9,7 +9,7 @@ export const pages = () => globSync('{index.html,*/index.html}', { cwd: root }).
 
 /** Sets the asset version in a page's HTML to a hash of the site's styles and scripts. */
 export function stamp(html) {
-  const files = globSync('{*.css,*/*.css,*/src/*.js}', { cwd: root }).sort();
+  const files = globSync('{*.css,*.js,*/*.css,*/src/*.js}', { cwd: root }).sort();
   const hash = createHash('sha256');
   for (const file of files) hash.update(readFileSync(root + file));
   return html.replaceAll(/\?v=\w+/g, `?v=${hash.digest('hex').slice(0, 10)}`);

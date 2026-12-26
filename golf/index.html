@@ -8,12 +8,12 @@
   <link rel="icon" href="icon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
-  <link rel="stylesheet" href="../base.css?v=2ccbcd9962">
-  <link rel="stylesheet" href="style.css?v=2ccbcd9962">
+  <link rel="stylesheet" href="../base.css?v=3ceb106d24">
+  <link rel="stylesheet" href="style.css?v=3ceb106d24">
   <script type="importmap">
-    { "imports": { "./src/game.js": "./src/game.js?v=2ccbcd9962", "./src/ai.js": "./src/ai.js?v=2ccbcd9962" } }
+    { "imports": { "./src/game.js": "./src/game.js?v=3ceb106d24", "./src/ai.js": "./src/ai.js?v=3ceb106d24", "../history.js": "../history.js?v=3ceb106d24" } }
   </script>
-  <script type="module" src="src/ui.js?v=2ccbcd9962"></script>
+  <script type="module" src="src/ui.js?v=3ceb106d24"></script>
 </head>
 <body>
   <header>
@@ -72,7 +72,28 @@
       <tbody></tbody>
       <tfoot></tfoot>
     </table>
+    <form method="dialog">
+      <button id="history-button" type="button">History</button>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="history" aria-labelledby="history-title">
+    <h2 id="history-title">History</h2>
+    <p id="history-summary"></p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="history-title">
+      <table>
+        <thead><tr><th>Date</th><th>You</th><th>Computer</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
     <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="last-turn" aria-labelledby="last-turn-title" aria-describedby="last-turn-text">
+    <h2 id="last-turn-title">Last turn!</h2>
+    <p id="last-turn-text">All of the computer's cards are face up. This is your last turn this round.</p>
+    <form method="dialog"><button>OK</button></form>
   </dialog>
 
   <dialog id="rules" aria-labelledby="rules-title">
