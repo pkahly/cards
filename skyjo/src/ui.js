@@ -1,6 +1,37 @@
 import * as rules from './game.js';
-import * as ai from './ai.js';
+import * as easy from './ai.js';
+import * as hard from './expert.js';
 import { startDuel } from '../../duel.js';
+import { $ } from '../../page.js';
+
+const LEVELS = { easy, hard };
+const LEVEL_KEY = 'cards.difficulty.skyjo';
+
+const level = () => LEVELS[$('difficulty').value];
+
+/** Plays at the difficulty chosen at each move. */
+const ai = {
+  reveal: (game) => level().reveal(game),
+  draw: (game) => level().draw(game),
+  place: (game) => level().place(game),
+};
+
+function loadLevel() {
+  try {
+    const saved = localStorage.getItem(LEVEL_KEY);
+    return Object.hasOwn(LEVELS, saved) ? saved : 'hard';
+  } catch {
+    return 'hard';
+  }
+}
+
+function saveLevel() {
+  try {
+    localStorage.setItem(LEVEL_KEY, $('difficulty').value);
+  } catch (error) {
+    console.warn('Could not save the difficulty', error);
+  }
+}
 
 /** The card's color, by the highest number that has it. */
 const COLORS = [[-1, 'indigo'], [0, 'blue'], [4, 'green'], [8, 'yellow'], [12, 'red']];
@@ -14,6 +45,9 @@ function paint(element, face) {
   element.dataset.number = face.replace('-', '−');
   element.dataset.color = COLORS.find(([highest]) => rules.cardValue(face) <= highest)[1];
 }
+
+$('difficulty').value = loadLevel();
+$('difficulty').addEventListener('change', saveLevel);
 
 startDuel({
   name: 'skyjo',

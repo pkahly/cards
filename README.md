@@ -40,7 +40,8 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
   - `src/ui.js`: browser interface
 - `skyjo/`: Skyjo
   - `src/game.js`: rules and game state
-  - `src/ai.js`: computer player
+  - `src/ai.js`: computer player on easy
+  - `src/expert.js`: computer player on hard
   - `src/ui.js`: browser interface
 - `solitaire/`: Klondike solitaire
   - `src/game.js`: rules and game state

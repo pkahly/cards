@@ -23,6 +23,7 @@ export const rules = {
   begin(game) {
     game.starter = game.closer;
     game.doubled = false;
+    game.dealtAt = game.turns;
     game.turn = 0;
     game.phase = 'reveal';
   },

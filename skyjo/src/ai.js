@@ -3,7 +3,7 @@ import { allUp, isMatch, sumColumns } from '../../grid.js';
 import { CARDS, cardValue, makeDeck, revealCard, rules, scoreGrid } from './game.js';
 
 const DECK = makeDeck();
-const UNKNOWN_VALUE = mean(DECK.map(cardValue));
+export const UNKNOWN_VALUE = mean(DECK.map(cardValue));
 const ODDS = CARDS.map((card) => ({ card, chance: DECK.filter((other) => other === card).length / DECK.length }));
 
 /** Rough chance of completing a column that has two equal cards. */

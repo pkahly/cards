@@ -11,8 +11,8 @@ const VIEWPORTS = [
 
 // Each seed has the player start.
 const GAMES = [
-  { name: 'golf', seed: 5, size: 6, start: async () => {} },
-  { name: 'skyjo', seed: 2, size: 12, start: async (page) => {
+  { name: 'golf', seed: 5, size: 6, assets: 13, start: async () => {} },
+  { name: 'skyjo', seed: 2, size: 12, assets: 14, start: async (page) => {
     for (const card of [1, 2]) await page.click(`#player button:nth-child(${card})`);
   } },
 ];
@@ -105,7 +105,7 @@ for (const game of GAMES) describe(game.name, { concurrency: 3 }, () => {
       const { page } = await openGame(t, game, VIEWPORTS[0]);
       const urls = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));
       const assets = urls.filter((url) => /\.(css|js)(\?|$)/.test(url));
-      assert.equal(assets.length, 13);
+      assert.equal(assets.length, game.assets);
       for (const url of assets) assert.match(url, /\?v=\w+$/);
     });
 

@@ -27,7 +27,7 @@ test('the player turns over two cards of their choice, then the computer does', 
 for (const [width, height] of VIEWPORTS) {
   test(`every card is on screen and apart at ${width}x${height}`, async (t) => {
     const { page } = await openGame(t, { seed: 2, viewport: [width, height] });
-    const boxes = await page.locator('.grid button, #stock, #discard, .scoreboard dd').evaluateAll((all) =>
+    const boxes = await page.locator('.grid button, #stock, #discard, #difficulty, .scoreboard dd').evaluateAll((all) =>
       all.map((element) => element.getBoundingClientRect().toJSON()));
     for (const [i, a] of boxes.entries()) {
       assert.ok(a.x >= 0 && a.y >= 0 && a.right <= width && a.bottom <= height, `${i} on screen`);
@@ -62,3 +62,34 @@ test('the longest result fits below the cards on a small phone', async (t) => {
   assert.ok(cards.y + cards.height <= footer.y);
   assert.ok(footer.y + footer.height <= 568);
 });
+
+test('difficulty starts at hard, and a choice is kept after a reload', async (t) => {
+  const { page, errors } = await openGame(t, { seed: 2 });
+  assert.equal(await page.getByLabel('Difficulty').inputValue(), 'hard');
+  assert.deepEqual(await page.locator('#difficulty option').allInnerTexts(), ['Easy', 'Hard']);
+  await page.selectOption('#difficulty', 'easy');
+  await page.reload();
+  assert.equal(await page.inputValue('#difficulty'), 'easy');
+  assert.deepEqual(errors, []);
+});
+
+test('an unknown saved difficulty is ignored', async (t) => {
+  const { page, errors } = await openGame(t, { seed: 2 });
+  await page.evaluate(() => localStorage.setItem('cards.difficulty.skyjo', 'other'));
+  await page.reload();
+  assert.equal(await page.inputValue('#difficulty'), 'hard');
+  assert.deepEqual(errors, []);
+});
+
+for (const level of ['easy', 'hard']) {
+  test(`the computer takes its turn on ${level}`, async (t) => {
+    const { page, errors } = await openGame(t, { seed: 2 });
+    await page.selectOption('#difficulty', level);
+    await reveal(page, 1, 2);
+    await page.click('#stock');
+    await page.click('#player button:nth-child(1)');
+    await page.waitForSelector('#stock:enabled');
+    assert.match(await page.innerText('#status'), /^Computer (kept|discarded|cleared)/);
+    assert.deepEqual(errors, []);
+  });
+}

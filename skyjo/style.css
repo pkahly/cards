@@ -15,3 +15,16 @@ body { --columns: 4; --rows: 3; --ratio: 1.25; }
 [data-color="green"] { --color: #86efac; }
 [data-color="yellow"] { --color: #fde047; }
 [data-color="red"] { --color: #fca5a5; }
+
+#opponent-name { display: flex; align-items: center; justify-content: center; gap: 6px; height: 28px; margin-bottom: 4px; }
+#opponent { justify-content: center; }
+#difficulty {
+  height: 28px;
+  border: 1px solid #ffffff80;
+  border-radius: 8px;
+  background: #14532d;
+  color: inherit;
+  font: inherit;
+  font-size: .85rem;
+}
+#difficulty:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
