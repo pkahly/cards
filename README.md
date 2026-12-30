@@ -20,7 +20,8 @@ After changing `assets/icons/icon.svg`, run `npm run icons` to render the PNG si
 
 ## Layout
 
-- `index.html`, `home.css`: landing page, where you choose a game
+- `index.html`, `home.css`, `home.js`: landing page, where you choose a game
+- `offline.js`, `sw.js`: offline play and updates, written by `npm run stamp` from [web-game-kit](https://github.com/pkahly/web-game-kit)
 - `base.css`, `assets/`: styles, card art and app icons shared by every page
 - `game.css`, `page.js`: styles and browser helpers shared by the games
 - `deck.js`: cards, shuffling and seeded randomness
