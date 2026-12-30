@@ -90,7 +90,7 @@ th, td { padding: 3px; border-bottom: 1px solid #ddd; }
   body {
     --scoreboard: 48px;
     --card: min(150px,
-      (var(--page-width) - 2 * var(--scoreboard) - 200px - 2 * (var(--columns) - 3) * var(--gap)) / (2 * var(--columns) + 3),
+      (var(--page-width) - 2 * var(--scoreboard) - 190px - 2 * (var(--columns) - 3) * var(--gap)) / (2 * var(--columns) + 3),
       (var(--page-height) - 160px - (var(--rows) - 2) * var(--gap)) / (var(--rows) * var(--ratio)));
   }
   main { flex-direction: row; }
