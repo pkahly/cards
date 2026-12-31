@@ -151,10 +151,14 @@ function playOut(imagined, move) {
   return scores[1 - player] - scores[player];
 }
 
-/** Returns the default move, or another that does clearly better in the same imagined rounds. */
+/**
+ * Returns the default move, or another that does clearly better in the same imagined rounds.
+ * @param {any} game
+ * @param {((game: any) => void)[]} moves The default move, then the others.
+ */
 function compare(game, [standard, ...others]) {
   if (isLong(game)) return standard;
-  let rivals = others.map((move) => ({ move, sum: 0, squares: 0 }));
+  let rivals = others.map((move) => ({ move, sum: 0, squares: 0, mean: 0, error: 0 }));
   let rounds = 0;
   for (let batch = 0; batch < BATCHES && rivals.length > 0; batch++) {
     const size = Math.ceil(PLAYOUTS / BATCHES / (rivals.length + 1));

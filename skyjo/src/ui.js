@@ -33,7 +33,10 @@ function saveLevel() {
   }
 }
 
-/** The card's color, by the highest number that has it. */
+/**
+ * The card's color, by the highest number that has it.
+ * @type {[number, string][]}
+ */
 const COLORS = [[-1, 'indigo'], [0, 'blue'], [4, 'green'], [8, 'yellow'], [12, 'red']];
 
 /** Sets the attributes from which style.css draws the card. */

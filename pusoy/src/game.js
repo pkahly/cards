@@ -33,7 +33,11 @@ function sixPairs(cards) {
   return pairs.length === 6 ? [...pairs.flat(), ...without(cards, pairs.flat())] : null;
 }
 
-/** Returns the cards ordered as straights of the given sizes, each as high as possible in turn, or null. */
+/**
+ * Returns the cards ordered as straights of the given sizes, each as high as possible in turn, or null.
+ * @param {string[]} cards
+ * @param {number[]} [sizes]
+ */
 function straights(cards, [size, ...sizes] = [HAND_SIZE, HAND_SIZE, 3]) {
   if (!size) return [];
   for (let end = ORDER.length; end >= size; end--) {
@@ -44,7 +48,11 @@ function straights(cards, [size, ...sizes] = [HAND_SIZE, HAND_SIZE, 3]) {
   return null;
 }
 
-/** Returns the cards ordered as flushes of the given sizes, each as high as possible in turn, or null. */
+/**
+ * Returns the cards ordered as flushes of the given sizes, each as high as possible in turn, or null.
+ * @param {string[]} cards
+ * @param {number[]} [sizes]
+ */
 function flushes(cards, [size, ...sizes] = [HAND_SIZE, HAND_SIZE, 3]) {
   if (!size) return [];
   const options = SUITS.flatMap((suit) => {

@@ -10,7 +10,10 @@ const LOW_ACE = 0;
 const nameOf = (value) => rankName(ORDER[value]);
 export const rankValue = ([rank]) => ORDER.lastIndexOf(rank);
 
-/** Hands from worst to best, each named from its rank values, most repeated first. */
+/**
+ * Hands from worst to best, each named from its rank values, most repeated first.
+ * @type {{ type: string, name: (values: number[]) => string }[]}
+ */
 const HANDS = [
   { type: 'highCard', name: ([high]) => `${nameOf(high)} high` },
   { type: 'pair', name: ([pair]) => `pair of ${nameOf(pair)}s` },

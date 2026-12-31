@@ -59,6 +59,10 @@ function statusText() {
   return isMyTurn() ? `${rivalAction} ${promptText()}`.trim() : rivalAction || `${name}'s turn.`;
 }
 
+/**
+ * @param {{ id?: string, name?: string }} rival
+ * @param {number} seat
+ */
 function renderRival({ id, name }, seat) {
   const { hand } = game.players[seat];
   const shown = !isPlaying();
@@ -87,7 +91,7 @@ function renderHand() {
   handCards.forEach((element, index) => {
     const card = cards[index];
     showCard(element, { card, label: `Your card ${index + 1}`, enabled: isMyTurn() });
-    element.setAttribute('aria-pressed', selected.has(card));
+    element.setAttribute('aria-pressed', String(selected.has(card)));
   });
   // Keeps the elements in place, so that the keyboard focus stays.
   while ($('player').childElementCount > cards.length) $('player').lastElementChild.remove();

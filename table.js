@@ -68,7 +68,7 @@ function renderPile({ name, label, element, base }) {
   shown.forEach(({ card, up }, i) => {
     const enabled = rules.isMovable(game, { pile: name, index: first + i });
     showCard(cards.get(card), { card, up, label, enabled });
-    if (!isColumn) cards.get(card).style.setProperty('--position', Math.max(0, i - Math.max(0, shown.length - fanned)));
+    if (!isColumn) cards.get(card).style.setProperty('--position', String(Math.max(0, i - Math.max(0, shown.length - fanned))));
   });
   if (isColumn) layOut(element, slots);
 }
@@ -102,7 +102,7 @@ function statusText() {
 }
 
 function render() {
-  const focused = document.activeElement;
+  const focused = /** @type {HTMLElement} */ (document.activeElement);
   piles.forEach(renderPile);
   markSelection();
   // Moving an element in the page drops its focus.
@@ -231,7 +231,7 @@ addEventListener('pointermove', (event) => {
   const offset = toPageAxes(x, y);
   for (const element of press.dragged) element.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
 });
-for (const type of ['pointerup', 'pointercancel']) {
+for (const type of /** @type {const} */ (['pointerup', 'pointercancel'])) {
   addEventListener(type, (event) => {
     if (event.pointerId !== press?.pointerId || press.done) return;
     press.done = true;
@@ -260,7 +260,7 @@ $('rules-button').addEventListener('click', () => $('rules').showModal());
  * `fan` gives how many cards show side by side in a pile outside the columns.
  * `onRender` updates the rest of the page, and `onNewGame` responds to the new game buttons.
  */
-export function startTable({ side, fan = () => 1, ...options }) {
+export function startTable({ side, fan = /** @type {(pile: string, game: any) => number} */ (() => 1), ...options }) {
   fanOf = fan;
   ({ rules, onNewGame, onRender = () => {} } = options);
   piles = [

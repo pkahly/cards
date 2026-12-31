@@ -80,6 +80,10 @@ function matchText(player, rival, lots) {
   return `You ${won > lost ? 'win' : won < lost ? 'lose' : 'tie'} ${won}–${lost}`;
 }
 
+/**
+ * @param {{ id?: string, name?: string }} rival
+ * @param {number} seat
+ */
 function renderRival({ id, name }, seat) {
   const [player, rival] = [game.players[HUMAN], game.players[seat]];
   const shown = Boolean(game.result);
@@ -113,7 +117,7 @@ function renderPlayer() {
       showCard(button, {
         card, label: `${capitalize(lot)} card ${index + 1}`, enabled: isArranging(), highlight: swapped.includes(card),
       });
-      button.setAttribute('aria-pressed', Boolean(card) && card === selected);
+      button.setAttribute('aria-pressed', String(Boolean(card) && card === selected));
     });
   }
 }

@@ -8,7 +8,12 @@ const RESULT_NAMES = { blackjack: 'Won', win: 'Won', push: 'Push', lose: 'Lost',
 
 let game = createGame({ rng });
 
-/** Lays out cards in a row. `isUp` tells whether the card at an index is face up. */
+/**
+ * Lays out cards in a row. `isUp` tells whether the card at an index is face up.
+ * @param {string[]} cards
+ * @param {string} label
+ * @param {(index: number) => boolean} [isUp]
+ */
 function cardRow(cards, label, isUp = () => true) {
   return (cards.length ? cards : [undefined]).map((card, index) => {
     const slot = document.createElement('div');

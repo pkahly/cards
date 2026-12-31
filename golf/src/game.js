@@ -5,6 +5,7 @@ export { drawStock, flipCard, isActive, nextRound, releaseDrawn, swapDrawn, take
 
 const SPECIAL_VALUES = { A: 1, 2: -2, T: 10, J: 10, Q: 10, K: 0 };
 
+/** @param {string} card */
 export const cardValue = ([rank]) => SPECIAL_VALUES[rank] ?? Number(rank);
 
 export const rules = {

@@ -115,6 +115,10 @@ function makeMeld(target, seat) {
   return element;
 }
 
+/**
+ * @param {{ id?: string, name?: string }} rival
+ * @param {any} player
+ */
 function renderRivalHand({ name, id }, { hand }) {
   const { melds, loose } = arrange(hand);
   const cards = isOver() ? [...melds.flat(), ...loose.toSorted(byRank)] : hand;
@@ -127,7 +131,7 @@ function renderHand() {
   handCards.forEach((element, index) => {
     const card = cards[index];
     showCard(element, { card, label: `Your card ${index + 1}`, enabled, highlight: Boolean(card) && card === drawn });
-    element.setAttribute('aria-pressed', selected.has(card));
+    element.setAttribute('aria-pressed', String(selected.has(card)));
   });
   // Keeps the elements in place, so that the keyboard focus stays.
   while ($('player').childElementCount > cards.length) $('player').lastElementChild.remove();

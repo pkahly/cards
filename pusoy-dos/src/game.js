@@ -9,6 +9,7 @@ const RANKS = '3456789TJQKA2';
 const SUITS = 'CSHD';
 const LOWEST = '3C';
 
+/** @param {string} card */
 const rankOf = ([rank]) => RANKS.indexOf(rank);
 const suitOf = ([, suit]) => SUITS.indexOf(suit);
 /** A card's place in the deck, from 0 for the lowest. */
