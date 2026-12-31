@@ -49,6 +49,11 @@ export function arrange(cards) {
 const newPlayer = () => ({ money: START_MONEY, hand: [], melds: [], blocked: false });
 
 /**
+ * @typedef {{ player: number, type: string, [detail: string]: any }} Action
+ * @typedef {{ type: string, winner: number | null, challenged: any, points: number[], payments: number[], pot: number }} Result
+ */
+
+/**
  * Phases: `deal` before each hand, `draw` and `play` for the two halves of a turn, `respond` while
  * a rival answers a call of Draw, and `gameOver` once a player has no money. The player whose
  * `turn` it is acts, and turns pass to the right, in order of index.
@@ -60,7 +65,8 @@ export function createGame({ rng = Math.random } = {}) {
   const players = [newPlayer(), newPlayer(), newPlayer()];
   return {
     rng, phase: 'deal', hands: 0, dealer: Math.floor(rng() * players.length), turn: 0, stock: [], discards: [], players,
-    pot: 0, lastWinner: null, caller: null, challengers: [], action: null, result: null,
+    pot: 0, lastWinner: /** @type {number | null} */ (null), caller: /** @type {number | null} */ (null), challengers: [],
+    action: /** @type {Action | null} */ (null), result: /** @type {Result | null} */ (null),
   };
 }
 

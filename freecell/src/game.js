@@ -10,6 +10,7 @@ const isColumn = (pile) => COLUMNS.includes(pile);
 
 /** Deals a game of FreeCell. `piles` holds the cells, a foundation for each suit and the numbered columns. */
 export function createGame({ rng = Math.random } = {}) {
+  /** @type {Record<string, { card: string, up: boolean }[]>} */
   const piles = Object.fromEntries([...CELLS, ...SUITS, ...COLUMNS].map((pile) => [pile, []]));
   shuffle(makeDeck(), rng).forEach((card, i) => piles[i % COLUMNS.length].push({ card, up: true }));
   return { piles, moves: 0, past: [] };

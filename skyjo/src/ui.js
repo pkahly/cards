@@ -19,7 +19,7 @@ const ai = {
 function loadLevel() {
   try {
     const saved = localStorage.getItem(LEVEL_KEY);
-    return Object.hasOwn(LEVELS, saved) ? saved : 'hard';
+    return saved !== null && Object.hasOwn(LEVELS, saved) ? saved : 'hard';
   } catch {
     return 'hard';
   }
@@ -46,7 +46,7 @@ function paint(element, face) {
   element.toggleAttribute('data-number', isNumber);
   if (!isNumber) return;
   element.dataset.number = face.replace('-', '−');
-  element.dataset.color = COLORS.find(([highest]) => rules.cardValue(face) <= highest)[1];
+  element.dataset.color = COLORS.find(([highest]) => rules.cardValue(face) <= highest)?.[1] ?? '';
 }
 
 $('difficulty').value = loadLevel();

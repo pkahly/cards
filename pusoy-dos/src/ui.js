@@ -52,7 +52,7 @@ function promptText() {
 
 function statusText() {
   const { phase, action, result, turn, players } = game;
-  if (phase === 'gameOver') return `${resultText(result)} ${gameOverText(SEATS.map(({ name }) => name), players.map(({ money }) => money))}`;
+  if (result && phase === 'gameOver') return `${resultText(result)} ${gameOverText(SEATS.map(({ name }) => name), players.map(({ money }) => money))}`;
   if (phase === 'deal') return result ? resultText(result) : 'The first to play every card wins $5 from each rival.';
   const { name } = SEATS[action && action.player !== HUMAN ? action.player : turn];
   const rivalAction = action && action.player !== HUMAN ? `${name} ${action.type === 'pass' ? 'passes' : 'plays'}.` : '';

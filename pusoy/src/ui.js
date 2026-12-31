@@ -18,15 +18,17 @@ function newGame() {
 }
 
 let game = newGame();
-/** The player's cards in each lot, once dealt. */
-let hands = null;
+/** The player's cards in each lot, which are empty until dealt. */
+let hands = divide([]);
+/** @type {import('./game.js').Natural | null} */
 let natural = null;
+/** @type {string | null} */
 let selected = null;
 let swapped = [];
 
 const isArranging = () => game.phase === 'arrange';
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
-const lotOf = (card) => LOTS.find((lot) => hands[lot].includes(card));
+const lotOf = (card) => /** @type {string} */ (LOTS.find((lot) => hands[lot].includes(card)));
 
 function swap(a, b) {
   const [from, to] = [lotOf(a), lotOf(b)];
@@ -55,8 +57,8 @@ const wrongLot = () => LOTS.slice(0, -1).find((lot, i) => compareHands(hands[lot
 
 const moneyOf = (seat) => moneyText(game.players[seat].money, game.result?.payments[seat]);
 
-function resultText() {
-  const won = game.result.payments[HUMAN];
+function resultText({ payments }) {
+  const won = payments[HUMAN];
   if (won === 0) return 'You break even.';
   return `You ${won > 0 ? 'win' : 'lose'} ${dollars(Math.abs(won))}.`;
 }
@@ -68,8 +70,8 @@ function statusText() {
     return `${wrong ? `Your ${wrong} hand beats your ${LOTS[LOTS.indexOf(wrong) + 1]} hand. ` : ''}Tap two cards to swap them.`;
   }
   if (!game.result) return 'Each hand you win earns $5 from a rival.';
-  if (game.phase === 'deal') return resultText();
-  return `${resultText()} ${gameOverText(SEATS.map(({ name }) => name), game.players.map(({ money }) => money))}`;
+  if (game.phase === 'deal') return resultText(game.result);
+  return `${resultText(game.result)} ${gameOverText(SEATS.map(({ name }) => name), game.players.map(({ money }) => money))}`;
 }
 
 /** Says how the player did against a rival, whose natural takes the place of the count. */
@@ -93,11 +95,11 @@ function renderRival({ id, name }, seat) {
   $(id).querySelector('.match').textContent = matchText(player, rival, lots);
   $(id).querySelector('.hands').replaceChildren(...LOTS.map((lot) => {
     const fan = document.createElement('div');
-    const cards = shown ? sortHand(rival.hands[lot]) : divide(rival.cards)[lot];
+    const cards = rival.hands && shown ? sortHand(rival.hands[lot]) : divide(rival.cards)[lot];
     const slots = Array.from({ length: LOT_SIZES[lot] }, (_, i) => cards[i]);
     fan.append(...slots.map((card) => makeCard(card, shown, `${name}'s card`)));
     fan.className = 'fan';
-    fan.classList.toggle('beaten', lots?.[lot] > 0);
+    fan.classList.toggle('beaten', (lots?.[lot] ?? 0) > 0);
     fan.setAttribute('role', 'group');
     const outcome = lots ? `, ${lots[lot] > 0 ? 'you win' : lots[lot] < 0 ? 'you lose' : 'equal'}` : '';
     fan.setAttribute('aria-label', `${name}'s ${lot} hand${shown ? `: ${handName(cards)}${outcome}` : ''}`);
@@ -110,10 +112,10 @@ function renderPlayer() {
   const wrong = isArranging() && wrongLot();
   $('player-label').textContent = `You: ${moneyOf(HUMAN)}${player.natural ? ` · ${player.natural.name}` : ''}`;
   for (const lot of LOTS) {
-    $(`${lot}-name`).textContent = `${capitalize(lot)}${hands ? `: ${handName(hands[lot])}` : ''}`;
+    $(`${lot}-name`).textContent = `${capitalize(lot)}${hands[lot].length > 0 ? `: ${handName(hands[lot])}` : ''}`;
     $(lot).parentElement.classList.toggle('wrong', lot === wrong);
     buttons[lot].forEach((button, index) => {
-      const card = hands?.[lot][index];
+      const card = hands[lot][index];
       showCard(button, {
         card, label: `${capitalize(lot)} card ${index + 1}`, enabled: isArranging(), highlight: swapped.includes(card),
       });
@@ -136,7 +138,8 @@ function render() {
 /** Makes the player's choice for the hand, then the rivals', which shows every hand. */
 function finish(choose) {
   choose();
-  hands = Object.fromEntries(LOTS.map((lot) => [lot, sortHand(game.players[HUMAN].hands[lot])]));
+  const { hands: chosen } = game.players[HUMAN];
+  if (chosen) hands = { front: sortHand(chosen.front), middle: sortHand(chosen.middle), back: sortHand(chosen.back) };
   selected = null;
   swapped = [];
   RIVALS.forEach((_, i) => playHands(game, i + 1));
@@ -148,7 +151,7 @@ $('declare').addEventListener('click', () => finish(() => declare(game, HUMAN)))
 $('action').addEventListener('click', () => {
   if (game.phase === 'gameOver') {
     game = newGame();
-    hands = null;
+    hands = divide([]);
     natural = null;
   } else {
     deal(game);

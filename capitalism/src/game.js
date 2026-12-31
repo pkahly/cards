@@ -23,6 +23,14 @@ export function playName(cards) {
 }
 
 /**
+ * @typedef {{ hand: string[], rank: number | null, place: number | null, mark: string | null }} Player
+ * @typedef {{ player: number, cards: string[] }} Trick
+ * @typedef {{ player: number, place: number, stuck: boolean }} Finish
+ * @typedef {Trick & { type: string, clears: boolean, skipped: number | null, finished: Finish[] }} Action
+ * @typedef {{ from: number, to: number, cards: string[] }} Gift
+ */
+
+/**
  * Phases: `deal` before each round, `exchange` while the President and the Vice President return cards, and `play`.
  * Players are numbered for good, and `seats` lists them in turn order. A player's `rank` is their place in the last
  * finished round, `place` their place in this one, and `mark` whether their latest turn in this trick was a `pass`
@@ -30,8 +38,10 @@ export function playName(cards) {
  * exchanged, and `action` describes the latest turn.
  */
 export const createGame = ({ rng = Math.random } = {}) => ({
-  rng, phase: 'deal', rounds: 0, players: Array.from({ length: PLAYERS }, () => ({ hand: [], rank: null, place: null, mark: null })),
-  seats: Array.from({ length: PLAYERS }, (_, player) => player), turn: 0, trick: null, gifts: [], action: null,
+  rng, phase: 'deal', rounds: 0,
+  players: Array.from({ length: PLAYERS }, () => /** @type {Player} */ ({ hand: [], rank: null, place: null, mark: null })),
+  seats: Array.from({ length: PLAYERS }, (_, player) => player), turn: 0,
+  trick: /** @type {Trick | null} */ (null), gifts: /** @type {Gift[]} */ ([]), action: /** @type {Action | null} */ (null),
 });
 
 /** Whether leaving would lose progress. */

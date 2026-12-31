@@ -22,7 +22,10 @@ function newGame() {
 }
 
 let game = newGame();
-/** The card just drawn from the stock. */
+/**
+ * The card just drawn from the stock.
+ * @type {string | null | undefined}
+ */
 let drawn = null;
 let hint = '';
 const selected = new Set();
@@ -65,14 +68,14 @@ function resultText({ type, winner, points, payments, pot }) {
   const win = `${says(winner, 'wins')} ${dollars(payments[winner] + pot)}`;
   const share = pot > 0 ? `, with the ${dollars(pot)} side pot` : '';
   if (type === 'tongit') return `Tongit! ${win}${share}.`;
-  const start = type === 'draw' ? `${SEATS[game.caller].name} called Draw.` : 'The stock ran out.';
+  const start = type === 'draw' && game.caller !== null ? `${SEATS[game.caller].name} called Draw.` : 'The stock ran out.';
   return `${start} ${win} with ${plural(points[winner], 'point')}${share}.`;
 }
 
 function promptText() {
   const { phase, result, lastWinner, pot } = game;
   if (hint) return hint;
-  if (phase === 'gameOver') return `${resultText(result)} ${gameOverText(SEATS.map(({ name }) => name), game.players.map(({ money }) => money))}`;
+  if (result && phase === 'gameOver') return `${resultText(result)} ${gameOverText(SEATS.map(({ name }) => name), game.players.map(({ money }) => money))}`;
   if (phase === 'deal') {
     if (!result) return 'Each player puts $10 in the side pot.';
     return `${resultText(result)}${lastWinner === HUMAN && pot > 0 ? ` Win again to take the ${dollars(pot)} side pot.` : ''}`;

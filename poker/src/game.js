@@ -10,13 +10,19 @@ const MAX_RAISES = 4;
 const newPlayer = () => ({ money: START_MONEY, cards: [], bet: 0, raises: 0, drew: null });
 
 /**
+ * @typedef {{ player: number, type: string, amount: number }} Action
+ * @typedef {{ winner: number | null, pot: number, folded: boolean }} Result
+ */
+
+/**
  * Phases: `deal` before each hand, `bet` and `draw` while the player whose `turn` it is acts,
  * and `gameOver` once a player has no money. A player's `money` excludes their `bet` in the pot,
  * `raises` counts their bets and raises this betting round, and `drew` is how many cards they replaced.
  * `acted` counts the players who have acted since the last raise.
  */
 export const createGame = ({ rng = Math.random } = {}) => ({
-  rng, phase: 'deal', hands: 0, dealer: 1, turn: 0, acted: 0, deck: [], players: [newPlayer(), newPlayer()], action: null, result: null,
+  rng, phase: 'deal', hands: 0, dealer: 1, turn: 0, acted: 0, deck: [], players: [newPlayer(), newPlayer()],
+  action: /** @type {Action | null} */ (null), result: /** @type {Result | null} */ (null),
 });
 
 /** Whether leaving would lose progress. */

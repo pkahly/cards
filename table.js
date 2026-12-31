@@ -15,9 +15,19 @@ let onNewGame;
 
 let game;
 let piles = [];
+/**
+ * A card's place: its pile, and its position there.
+ * @typedef {{ pile: any, index: number }} Place
+ * @typedef {{ from: Place, pointerId: number, x: number, y: number, dragged: HTMLElement[] | null, done: boolean }} Press
+ */
+
+/** @type {Place | null} */
 let selected = null;
 let finishing = false;
-/** The pointer's current press: where it started, the card's position, and the elements being dragged. */
+/**
+ * The pointer's current press: where it started, the card's position, and the elements being dragged.
+ * @type {Press | null}
+ */
 let press = null;
 
 function makeButton(className) {
@@ -32,6 +42,7 @@ const cards = new Map(makeDeck().map((card) => {
   button.dataset.card = card;
   return [card, button];
 }));
+const buttonOf = (card) => /** @type {HTMLButtonElement} */ (cards.get(card));
 
 /** Each pile has a button for its empty space, beneath its cards. */
 function makePile(parent, name, label) {
@@ -64,11 +75,11 @@ function renderPile({ name, label, element, base }) {
   // Outside the columns, one card beneath the visible ones is enough to show when dragging.
   const first = isColumn ? 0 : Math.max(0, slots.length - fanned - 1);
   const shown = slots.slice(first);
-  element.replaceChildren(base, ...shown.map(({ card }) => cards.get(card)));
+  element.replaceChildren(base, ...shown.map(({ card }) => buttonOf(card)));
   shown.forEach(({ card, up }, i) => {
     const enabled = rules.isMovable(game, { pile: name, index: first + i });
-    showCard(cards.get(card), { card, up, label, enabled });
-    if (!isColumn) cards.get(card).style.setProperty('--position', String(Math.max(0, i - Math.max(0, shown.length - fanned))));
+    showCard(buttonOf(card), { card, up, label, enabled });
+    if (!isColumn) buttonOf(card).style.setProperty('--position', String(Math.max(0, i - Math.max(0, shown.length - fanned))));
   });
   if (isColumn) layOut(element, slots);
 }
@@ -182,19 +193,22 @@ function toPageAxes(x, y) {
   return turn.inverse().transformPoint({ x, y, w: 0 });
 }
 
-function startDrag() {
+/** @param {Press} press */
+function startDrag(press) {
+  const { pile, index } = press.from;
   selected = press.from;
   markSelection();
-  press.dragged = game.piles[selected.pile].slice(selected.index).map(({ card }) => cards.get(card));
-  for (const element of press.dragged) element.classList.add('dragging');
-  press.dragged[0].setPointerCapture(press.pointerId);
+  const dragged = game.piles[pile].slice(index).map(({ card }) => buttonOf(card));
+  press.dragged = dragged;
+  for (const element of dragged) element.classList.add('dragging');
+  dragged[0].setPointerCapture(press.pointerId);
 }
 
-/** Returns the legal pile that the dragged card overlaps most. */
-function dropTarget() {
-  const card = press.dragged[0].getBoundingClientRect();
+/** Returns the legal pile that a card dragged from a place overlaps most. */
+function dropTarget(from, element) {
+  const card = element.getBoundingClientRect();
   let best = { area: 0 };
-  for (const { name, element } of targetsOf(press.from)) {
+  for (const { name, element } of targetsOf(from)) {
     // A card may be dropped on any foundation, and goes to its own suit's.
     const box = (SUITS.includes(name) ? $('foundations') : element).getBoundingClientRect();
     const width = Math.min(card.right, box.right) - Math.max(card.left, box.left);
@@ -205,8 +219,7 @@ function dropTarget() {
   return best.name;
 }
 
-function endDrag(to) {
-  const { from, dragged } = press;
+function endDrag(from, dragged, to) {
   for (const element of dragged) {
     element.classList.remove('dragging');
     element.style.transform = '';
@@ -220,13 +233,13 @@ main.addEventListener('pointerdown', (event) => {
   if (!event.isPrimary || event.button !== 0) return;
   const from = locate(event.target);
   press = from && rules.isMovable(game, from)
-    ? { from, pointerId: event.pointerId, x: event.clientX, y: event.clientY, dragged: null }
+    ? { from, pointerId: event.pointerId, x: event.clientX, y: event.clientY, dragged: null, done: false }
     : null;
 });
 addEventListener('pointermove', (event) => {
   if (event.pointerId !== press?.pointerId || press.done) return;
   const [x, y] = [event.clientX - press.x, event.clientY - press.y];
-  if (!press.dragged && Math.hypot(x, y) >= DRAG_THRESHOLD_PX) startDrag();
+  if (!press.dragged && Math.hypot(x, y) >= DRAG_THRESHOLD_PX) startDrag(press);
   if (!press.dragged) return;
   const offset = toPageAxes(x, y);
   for (const element of press.dragged) element.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
@@ -235,7 +248,8 @@ for (const type of /** @type {const} */ (['pointerup', 'pointercancel'])) {
   addEventListener(type, (event) => {
     if (event.pointerId !== press?.pointerId || press.done) return;
     press.done = true;
-    if (press.dragged) endDrag(type === 'pointerup' ? dropTarget() : undefined);
+    const { from, dragged } = press;
+    if (dragged) endDrag(from, dragged, type === 'pointerup' ? dropTarget(from, dragged[0]) : undefined);
   });
 }
 main.addEventListener('click', (event) => {

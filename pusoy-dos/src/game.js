@@ -64,13 +64,20 @@ export function playsIn(hand, sizes = [1, 2, 3, HAND_SIZE]) {
 }
 
 /**
+ * @typedef {{ player: number, cards: string[] }} Trick
+ * @typedef {{ player: number, type: string, cards?: string[] }} Action
+ * @typedef {{ winner: number, deuces: number, payments: number[] }} Result
+ */
+
+/**
  * Phases: `deal` before each hand, `play` during it, and `gameOver` once a player has no money.
  * `trick` is the play to beat and its player, null when the next player leads. `opening` is true until
  * the hand's first play. `passed` lists the players whose latest action in this trick is a pass.
  */
 export const createGame = ({ rng = Math.random } = {}) => ({
   rng, phase: 'deal', hands: 0, players: Array.from({ length: PLAYERS }, () => ({ money: START_MONEY, hand: [] })),
-  turn: 0, opening: false, trick: null, passed: [], action: null, result: null,
+  turn: 0, opening: false, trick: /** @type {Trick | null} */ (null), passed: /** @type {number[]} */ ([]),
+  action: /** @type {Action | null} */ (null), result: /** @type {Result | null} */ (null),
 });
 
 /** Whether leaving would lose progress. */

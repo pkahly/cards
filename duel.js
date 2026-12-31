@@ -18,6 +18,7 @@ let roundNote;
 
 let game;
 let slots;
+/** @type {number | null} */
 let changed = null;
 let computerMove = '';
 
@@ -96,9 +97,10 @@ async function computerTurn() {
   render();
   await pause(PAUSE_MS);
   const before = [...game.grids[COMPUTER]];
-  changed = ai.place(game);
-  const slot = game.grids[COMPUTER][changed];
-  computerMove = slot === before[changed]
+  const index = ai.place(game);
+  changed = index;
+  const slot = game.grids[COMPUTER][index];
+  computerMove = slot === before[index]
     ? `Computer discarded and turned over the ${cards.cardName(slot.card)}.`
     : slot.cleared
       ? `Computer cleared a column with the ${cards.cardName(card)}.`

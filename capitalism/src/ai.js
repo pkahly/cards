@@ -34,6 +34,7 @@ export function choosePlay(game) {
 
   const before = burden(hand);
   const fewest = Math.min(...players.filter(({ place }, player) => player !== turn && place === null).map((rival) => rival.hand.length));
+  /** @type {{ cards: string[] | null, gain: number }} */
   let best = { cards: null, gain: trick ? 0 : -Infinity };
   for (const cards of choices) {
     const chance = strength(cards);

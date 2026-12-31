@@ -7,7 +7,7 @@ const WEIGHTS = { card: 0.3, lead: 0.5, follow: 0.2, danger: 1 };
 
 /** Estimates the chance, from 0 to 1, that nobody beats a play. Fitted to self-play. */
 function strength(cards) {
-  const [value] = playValues(cards);
+  const [value] = /** @type {number[]} */ (playValues(cards));
   if (cards.length === 5) return FIVE_STRENGTH[value];
   if (cards.length === 3) return 0.7 + value / 40;
   if (cards.length === 2) return (value / 12) ** 2.5;

@@ -97,19 +97,32 @@ function unitsWon(a, b) {
   return sum(Object.values(compareLots(a.hands, b.hands)).map(Math.sign));
 }
 
-const newPlayer = () => ({ money: START_MONEY, cards: [], hands: null, natural: null });
+/**
+ * @typedef {ReturnType<typeof divide>} Hands
+ * @typedef {NonNullable<ReturnType<typeof findNatural>>} Natural
+ * @typedef {{ units: number[], payments: number[] }} Result
+ */
+
+const newPlayer = () => ({
+  money: START_MONEY, cards: [], hands: /** @type {Hands | null} */ (null), natural: /** @type {Natural | null} */ (null),
+});
 
 /**
  * Phases: `deal` before each hand, `arrange` until every player has set their hands, and `gameOver`
  * once a player has no money. `natural` is the natural that a player has declared.
  */
 export const createGame = ({ rng = Math.random } = {}) => ({
-  rng, phase: 'deal', rounds: 0, players: Array.from({ length: PLAYERS }, newPlayer), result: null,
+  rng, phase: 'deal', rounds: 0, players: Array.from({ length: PLAYERS }, newPlayer), result: /** @type {Result | null} */ (null),
 });
 
 /** Whether leaving would lose progress. */
 export const isActive = ({ rounds, phase }) => rounds > 0 && phase !== 'gameOver';
 
+/**
+ * @param {any} legal
+ * @param {string} action
+ * @returns {asserts legal}
+ */
 function assertLegal(legal, action) {
   if (!legal) throw new Error(`Cannot ${action} now`);
 }

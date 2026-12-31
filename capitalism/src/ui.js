@@ -34,7 +34,7 @@ const isText = (player) => says(player, ['are', 'is']);
 const cardsText = (cards) => list.format(cards.map((card) => `the ${cardName(card)}`));
 
 /** This round's title, or the last round's until there is one. */
-const titleOf = ({ place, rank }) => TITLES[place ?? rank] ?? '';
+const titleOf = ({ place, rank }) => TITLES[place ?? rank ?? -1] ?? '';
 
 const rivalParts = Array.from({ length: RIVALS }, () => {
   const element = $('rival').content.firstElementChild.cloneNode(true);
@@ -73,7 +73,7 @@ function actionText({ player, type, cards, clears, skipped, finished }) {
 function exchangeText() {
   const given = game.gifts.find(({ from }) => from === HUMAN);
   const got = game.gifts.find(({ to }) => to === HUMAN);
-  if (isGiving()) return `${names[got.from]} gave you ${cardsText(got.cards)}. Choose ${plural(giveCount(game), 'card')} to give back.`;
+  if (got && isGiving()) return `${names[got.from]} gave you ${cardsText(got.cards)}. Choose ${plural(giveCount(game), 'card')} to give back.`;
   if (given && got) return `You gave ${names[given.to]} ${cardsText(given.cards)} and got ${cardsText(got.cards)}.`;
   return game.phase === 'exchange' ? 'The scums give up their best cards.' : '';
 }
@@ -86,7 +86,7 @@ function promptText() {
 
 function statusText() {
   const { phase, action, turn, players } = game;
-  if (phase === 'deal') return action ? `${actionText(action)} ${isText(HUMAN)} ${TITLES[players[HUMAN].rank]}.` : 'Be rid of your cards first to become President.';
+  if (phase === 'deal') return action ? `${actionText(action)} ${isText(HUMAN)} ${titleOf(players[HUMAN])}.` : 'Be rid of your cards first to become President.';
   if (phase === 'exchange') return exchangeText();
   const latest = action ? actionText(action) : exchangeText();
   return [latest, promptText()].filter(Boolean).join(' ') || `${names[turn]} leads.`;
@@ -149,7 +149,7 @@ function render() {
 
 function pauseLength() {
   if (game.players[HUMAN].place !== null) return OUT_PAUSE_MS;
-  const exchanged = game.phase === 'play' && !game.action && game.players[HUMAN].rank >= TITLES.indexOf('Scum 1');
+  const exchanged = game.phase === 'play' && !game.action && (game.players[HUMAN].rank ?? 0) >= TITLES.indexOf('Scum 1');
   return exchanged ? EXCHANGE_PAUSE_MS : PAUSE_MS;
 }
 

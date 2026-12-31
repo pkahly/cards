@@ -62,7 +62,7 @@ function render() {
   const myTurn = !isOver() && !isComputerTurn();
   const drawing = myTurn && phase === 'draw';
   const betting = myTurn && phase === 'bet';
-  const shown = Boolean(result) && !result.folded;
+  const shown = result !== null && !result.folded;
 
   const label = (name, { money }, note) => [`${name}: ${dollars(money)}`, note].filter(Boolean).join(' · ');
   const drew = computer.drew === null ? '' : `drew ${computer.drew}`;

@@ -8,7 +8,10 @@ const PLAYERS = [
 ];
 
 let game = createGame({ rng });
-/** Identifies the current run of auto-play, or null. */
+/**
+ * Identifies the current run of auto-play, or null.
+ * @type {object | null}
+ */
 let autoRun = null;
 
 function gameOverText({ winner, shortOfCards }) {

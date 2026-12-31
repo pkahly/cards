@@ -62,6 +62,7 @@ function swapGain(grid, index, card, lastTurn) {
 
 /** This runs in every played-out turn, so it avoids allocating. */
 function bestSwap(grid, card, lastTurn, allowed) {
+  /** @type {{ index: number | null, gain: number }} */
   let best = { index: null, gain: -Infinity };
   for (let index = 0; index < grid.length; index++) {
     if (grid[index].cleared || (allowed && !allowed(grid[index]))) continue;
@@ -198,7 +199,7 @@ function promising(game, card, first) {
   const grid = game.grids[game.turn];
   const gains = new Map(distinct(grid, ({ cleared }) => !cleared)
     .map((index) => [index, swapGain(grid, index, card, game.closer !== null)]));
-  const best = [...gains.keys()].sort((a, b) => gains.get(b) - gains.get(a)).slice(0, SWAPS);
+  const best = [...gains].sort(([, a], [, b]) => b - a).slice(0, SWAPS).map(([index]) => index);
   return first === null ? best : [...new Set([first, ...best])];
 }
 
@@ -219,7 +220,8 @@ export function place(game) {
   const swaps = promising(game, card, first).map(option(swapAt));
   const flips = from === 'stock' ? distinct(grid, isDown).map(option(flipAt)) : [];
   const options = first === null ? [...flips, ...swaps] : [...swaps, ...flips];
-  const chosen = compare(game, options.map(({ move }) => move));
+  const moves = options.map(({ move }) => move);
+  const chosen = compare(game, moves);
   chosen(game);
-  return options.find(({ move }) => move === chosen).index;
+  return options[moves.indexOf(chosen)].index;
 }

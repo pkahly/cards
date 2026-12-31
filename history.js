@@ -4,7 +4,7 @@ const storageKey = (game) => `cards.history.${game}`;
 /** Returns every finished game, oldest first, as `{ date, scores }`. */
 export function loadHistory(game) {
   try {
-    const games = JSON.parse(localStorage.getItem(storageKey(game)));
+    const games = JSON.parse(localStorage.getItem(storageKey(game)) ?? 'null');
     return Array.isArray(games) ? games : [];
   } catch {
     return [];
